@@ -13,8 +13,8 @@ export const HELPLINE = { name: "Talian Kasih", number: "15999" } as const;
 
 export const REPLIES = {
   crisis: {
-    en: ["I'm really glad you told me. You matter, and you don't have to carry this alone tonight. Please call Talian Kasih at 15999 now, or go to someone near you and tell them what you told me."],
-    ms: ["Terima kasih sebab beritahu saya. Awak penting, dan awak tak perlu tanggung ini seorang diri malam ini. Tolong hubungi Talian Kasih di 15999 sekarang, atau pergi kepada seseorang yang dekat dan beritahu apa yang awak beritahu saya."],
+    en: ["I'm really glad you told me. You matter, and you don't have to carry this alone. Please call Talian Kasih at 15999 now, or go to someone near you and tell them what you told me."],
+    ms: ["Terima kasih sebab beritahu saya. Awak penting, dan awak tak perlu tanggung ini seorang diri. Tolong hubungi Talian Kasih di 15999 sekarang, atau pergi kepada seseorang yang dekat dan beritahu apa yang awak beritahu saya."],
     mix: ["I'm really glad you told me. Awak penting, and you don't have to tanggung this alone. Please call Talian Kasih 15999 sekarang, or pergi dekat someone near you and tell them what you told me."],
   },
   mention: {
@@ -48,9 +48,9 @@ export const REPLIES = {
     mix: ["That sounds painful to believe. Saya tak nampak macam tu: bila tengah berat, a harsh thought can feel like a fact. Apa jadi sebelum that thought datang?", "I hear how true it feels sekarang. Tapi rasa macam tu doesn't make it a fact. Kalau kawan awak cakap macam ni about themselves, what would you say?"],
   },
   high: {
-    en: ["That sounds really heavy, and I'm glad you didn't keep it to yourself. You don't need to fix it all tonight. Is there one person you could tell a small part of this to?", "Thank you for trusting me with this. Anyone carrying that much would be worn out. Talking to a counselor could take some of the weight. Would you like to see how that works?"],
-    ms: ["Beratnya apa yang awak rasa, dan saya lega awak tak simpan seorang. Awak tak perlu selesaikan semuanya malam ini. Ada seorang yang awak boleh cerita sedikit tentang hal ini?", "Terima kasih sebab percayakan saya. Sesiapa yang tanggung sebanyak ini pun akan letih. Berbual dengan kaunselor boleh ringankan beban. Awak nak tengok macam mana caranya?"],
-    mix: ["That sounds really heavy, and saya lega awak tak simpan sorang-sorang. Tak perlu settle semua malam ni. Ada one person yang awak boleh cerita sikit?", "Thank you sebab percaya saya. Sesiapa yang carry this much pun akan penat. Talking to a counselor boleh ringankan sikit. Nak tengok how it works?"],
+    en: ["That sounds really heavy, and I'm glad you didn't keep it to yourself. You don't need to fix it all at once. Is there one person you could tell a small part of this to?", "Thank you for trusting me with this. Anyone carrying that much would be worn out. Talking to a counselor could take some of the weight. Would you like to see how that works?"],
+    ms: ["Beratnya apa yang awak rasa, dan saya lega awak tak simpan seorang. Awak tak perlu selesaikan semuanya sekali gus. Ada seorang yang awak boleh cerita sedikit tentang hal ini?", "Terima kasih sebab percayakan saya. Sesiapa yang tanggung sebanyak ini pun akan letih. Berbual dengan kaunselor boleh ringankan beban. Awak nak tengok macam mana caranya?"],
+    mix: ["That sounds really heavy, and saya lega awak tak simpan sorang-sorang. Tak perlu settle semua sekali gus. Ada one person yang awak boleh cerita sikit?", "Thank you sebab percaya saya. Sesiapa yang carry this much pun akan penat. Talking to a counselor boleh ringankan sikit. Nak tengok how it works?"],
   },
   sleep: {
     en: ["Nights like that make everything feel louder. What tends to be on your mind when you can't sleep?", "Not sleeping wears you down fast. Has it been one night, or a few in a row?"],

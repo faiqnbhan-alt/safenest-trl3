@@ -5,12 +5,12 @@ import type { Level, Topic } from "@/lib/risk/schema";
 /** Invented numbers for the prototype. Not based on UKM data and never mixed with app users. */
 interface FacultyRow { faculty: string; low: number; medium: number; high: number; topTopic: Topic }
 export const SYNTHETIC_FACULTIES: FacultyRow[] = [
-  { faculty: "Information Science and Technology", low: 78, medium: 33, high: 13, topTopic: "study" },
-  { faculty: "Science and Technology", low: 96, medium: 36, high: 11, topTopic: "sleep" },
-  { faculty: "Engineering and Built Environment", low: 58, medium: 28, high: 11, topTopic: "study" },
-  { faculty: "Economics and Management", low: 60, medium: 21, high: 7, topTopic: "money" },
-  { faculty: "Social Sciences and Humanities", low: 40, medium: 16, high: 5, topTopic: "loneliness" },
-  { faculty: "Education", low: 33, medium: 11, high: 3, topTopic: "family" },
+  { faculty: "Information Science and Technology", low: 68, medium: 38, high: 18, topTopic: "study" },
+  { faculty: "Science and Technology", low: 107, medium: 28, high: 8, topTopic: "sleep" },
+  { faculty: "Engineering and Built Environment", low: 48, medium: 30, high: 19, topTopic: "study" },
+  { faculty: "Economics and Management", low: 57, medium: 23, high: 8, topTopic: "money" },
+  { faculty: "Social Sciences and Humanities", low: 37, medium: 18, high: 6, topTopic: "loneliness" },
+  { faculty: "Education", low: 38, medium: 7, high: 2, topTopic: "family" },
   { faculty: "Law", low: 14, medium: 7, high: 3, topTopic: "study" },
   { faculty: "Islamic Studies", low: 21, medium: 6, high: 2, topTopic: "family" },
 ];

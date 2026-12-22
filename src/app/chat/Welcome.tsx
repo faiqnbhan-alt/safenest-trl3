@@ -19,7 +19,7 @@ export function Welcome() {
       <ul className="mt-4 space-y-3">
         <li><strong>I&apos;m an AI, not a person or a counselor.</strong> I can listen and notice when a week is getting heavier. I can&apos;t diagnose anything.</li>
         <li><strong>This is a prototype.</strong> Please use made-up conversations, not your real private life.</li>
-        <li><strong>Your words stay in this tab.</strong> The app saves only mood, topics and a level, under a random token.</li>
+        <li><strong>Your words aren&apos;t saved.</strong> The chat disappears when you close this tab. The app keeps only mood, topics, a level and your hand-off choices, under a random token.</li>
       </ul>
       {mode === "live" && (
         <div className="mt-5 rounded-2xl bg-lavender p-5" data-testid="live-notice">

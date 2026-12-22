@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Bird, type BirdState } from "@/components/Bird";
 import { HandoffSummaryCard, SimulationLabel } from "@/components/HandoffSummaryCard";
 import { WeekChart, type ChartDay } from "@/components/WeekChart";
@@ -46,6 +46,10 @@ export function Demo() {
   const bird: BirdState = !started || finished ? "idle" : replied ? "speaking" : "listening";
   const handoffStep = beat - chatBeats; // 0 offer, 1 summary, 2 code
 
+  const handoffRef = useRef<HTMLElement>(null);
+  // Bring each hand-off beat into view, because it appears below the chart.
+  useEffect(() => { if (handoffStep >= 0) handoffRef.current?.scrollIntoView({ block: "end" }); }, [handoffStep]);
+
   const reset = () => { setPlaying(false); setBeat(-1); };
 
   return (
@@ -86,7 +90,7 @@ export function Demo() {
       </div>
 
       {handoffStep >= 0 && (
-        <section aria-label="Hand-off" aria-live="polite" className="mt-6 grid gap-5 rounded-3xl bg-lavender p-5 md:grid-cols-2" data-testid="demo-handoff">
+        <section ref={handoffRef} aria-label="Hand-off" aria-live="polite" className="mt-6 grid scroll-mb-4 gap-5 rounded-3xl bg-lavender p-5 md:grid-cols-2" data-testid="demo-handoff">
           <div>
             <SimulationLabelOnLavender />
             <h2 className="mt-3 text-xl">Would you like to talk to a counselor?</h2>

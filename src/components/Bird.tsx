@@ -9,10 +9,10 @@ export function Bird({ state = "idle", className = "" }: { state?: BirdState; cl
       <g className="bird-body">
         <path d="M66 152c-6-46 18-84 55-84s60 36 54 84c-3 22-26 32-55 32s-51-10-54-32Z" fill="#b39ddf" />
         <path d="M86 156c-2-30 12-52 35-52s36 22 34 52c-1 16-15 24-34 24s-34-8-35-24Z" fill="#fff9f1" />
-        <path d="M70 124c-14 10-19 30-10 46 14-4 24-20 22-40Z" fill="#9479c8" />
-        <path d="M171 124c14 10 19 30 10 46-14-4-24-20-22-40Z" fill="#9479c8" />
+        <path d="M75 116c-17 8-25 28-19 50 1 4 5 5 8 3 14-9 21-26 19-46-1-6-4-9-8-7Z" fill="#9479c8" />
+        <path d="M166 116c17 8 25 28 19 50-1 4-5 5-8 3-14-9-21-26-19-46 1-6 4-9 8-7Z" fill="#9479c8" />
         <g className="bird-head">
-          <path d="M112 34c-3-12 2-20 9-24 0 7 3 11 9 13-4 1-7 5-7 11" fill="none" stroke="#d6457c" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M110 36C100 24 101 12 107 5c2 9 6 13 11 16 0-8 4-14 11-18-1 8 1 12 5 17 4 6 1 13-4 17Z" fill="#d6457c" />
           <circle cx="120" cy="72" r="42" fill="#c4b1ea" />
           <path d="M86 80c2-18 16-28 34-28s32 10 34 28c1 18-14 31-34 31S85 98 86 80Z" fill="#fff9f1" />
           <g>

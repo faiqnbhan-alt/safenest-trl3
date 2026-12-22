@@ -31,7 +31,7 @@ function Conversation({ live }: { live: boolean }) {
   const [waiting, setWaiting] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const [greeting, setGreeting] = useState(GREETING);
-  const [askVoice, setAskVoice] = useState(false);
+  const [askVoice, setAskVoice] = useState<false | "speak" | "read">(false);
   const [voiceLang, setVoiceLang] = useState<"en-MY" | "ms-MY">("en-MY");
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -48,7 +48,7 @@ function Conversation({ live }: { live: boolean }) {
   }, []);
   useEffect(() => {
     if (turns.length) endRef.current?.scrollIntoView({ block: "end" });
-  }, [turns.length, support, waiting]);
+  }, [turns.length, support, waiting, crisis]);
 
   function animateReply(text: string) {
     setSpeaking(true);
@@ -60,7 +60,7 @@ function Conversation({ live }: { live: boolean }) {
   async function send() {
     const text = draft.trim();
     if (!text || waiting) return;
-    dictation.stop();
+    dictation.cancel();
     const before = chatStore.get().turns;
     const turn = before.filter((t) => t.role === "user").length;
     // Runs in the browser before any network request, so 15999 never waits for a server.
@@ -102,46 +102,53 @@ function Conversation({ live }: { live: boolean }) {
   function toggleMic() {
     if (dictation.listening) dictation.stop();
     else if (voice.agreed) dictation.start(voiceLang);
-    else setAskVoice(true);
+    else setAskVoice("speak");
+  }
+
+  function toggleReadAloud(on: boolean) {
+    if (on && !voice.agreed) return setAskVoice("read");
+    voiceStore.set((v) => ({ ...v, readAloud: on }));
+    if (!on) { stopSpeaking(); setSpeaking(false); }
   }
 
   const state: BirdState = speaking ? "speaking" : dictation.listening || draft || waiting ? "listening" : "idle";
-  const status = { speaking: "SafeNest is replying", listening: waiting ? "Thinking it over" : "I'm listening", idle: "Here when you're ready" }[state];
+  const status = { speaking: "Replying to you", listening: waiting ? "Thinking it over" : "I'm listening", idle: "Here when you're ready" }[state];
 
   return (
     <div className="mx-auto flex w-full flex-1 flex-col md:grid md:grid-cols-[minmax(280px,38%)_1fr]">
-      <section aria-label="Companion" className="on-plum flex items-center justify-center gap-3 bg-plum px-5 py-3 text-white md:sticky md:top-10 md:h-[calc(100dvh-2.5rem)] md:flex-col md:gap-6">
-        <Bird state={state} className="w-24 md:w-72" />
+      <section aria-label="Companion" className="on-plum flex items-center justify-center gap-3 bg-plum px-5 py-2 text-white sticky top-10 z-20 md:h-[calc(100dvh-6.25rem)] md:flex-col md:gap-6">
+        <Bird state={state} className="w-16 md:w-72" />
         <div className="md:text-center">
           <h1 className="text-lg md:text-2xl">SafeNest</h1>
           <p className="text-sm text-lavender" data-testid="companion-state">{status}</p>
-          <p className="mt-1 text-xs text-lavender">{live ? "AI replies by Google Gemini" : "Offline replies"}</p>
+          <p className="text-xs text-lavender md:mt-1">{live ? "AI replies by Google Gemini" : "Offline replies"}</p>
         </div>
       </section>
 
       <section aria-label="Conversation" className="flex min-w-0 flex-1 flex-col">
         <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-3 px-4 py-5 sm:px-6">
-          {crisis && (
-            <CrisisCard>
-              <Link href="/handoff" className="btn text-white shadow-[inset_0_0_0_1.5px_white] hover:bg-white/10">See the counselor hand-off</Link>
-            </CrisisCard>
-          )}
           <div role="log" aria-label="Messages" aria-live="polite" className="flex flex-col gap-3">
             <Bubble turn={{ id: -1, role: "companion", text: greeting }} />
             {turns.map((t) => <Bubble key={t.id} turn={t} />)}
           </div>
           {waiting && <p className="px-2 text-sm text-plum-soft">SafeNest is thinking…</p>}
+          {/* Last in the conversation, so it stays on screen however long the chat is. */}
+          {crisis && (
+            <CrisisCard>
+              <Link href="/handoff" className="btn text-white shadow-[inset_0_0_0_1.5px_white] hover:bg-white/10">See the counselor hand-off</Link>
+            </CrisisCard>
+          )}
           {!waiting && support && support.escalation !== "crisis" && <SupportCard support={support} onDecline={decline} />}
-          <div ref={endRef} className="scroll-mb-44" />
+          <div ref={endRef} className="scroll-mb-44 md:scroll-mb-32" />
         </div>
 
         <div className="sticky bottom-0 border-t border-lavender bg-cream px-4 py-3 sm:px-6">
           <div className="mx-auto max-w-2xl">
             {askVoice && (
               <div role="group" aria-label="Voice notice" className="mb-3 rounded-2xl bg-lavender p-4 text-sm" data-testid="voice-notice">
-                <p><strong>Voice is optional.</strong> Your browser&apos;s speech service may send audio to an external company to turn it into text. SafeNest never stores audio.</p>
+                <p><strong>Voice is optional.</strong> Your browser&apos;s speech service may send your audio, or the replies it reads aloud, to an external company. SafeNest never stores audio.</p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <button className="btn btn-main" onClick={() => { voiceStore.set((v) => ({ ...v, agreed: true })); setAskVoice(false); dictation.start(voiceLang); }}>Turn on voice</button>
+                  <button className="btn btn-main" onClick={() => { const wanted = askVoice; voiceStore.set((v) => ({ agreed: true, readAloud: v.readAloud || wanted === "read" })); setAskVoice(false); if (wanted === "speak") dictation.start(voiceLang); }}>Turn on voice</button>
                   <button className="btn btn-line" onClick={() => setAskVoice(false)}>Keep typing</button>
                 </div>
               </div>
@@ -164,7 +171,7 @@ function Conversation({ live }: { live: boolean }) {
             {(dictation.supported || voice.readAloud) && (
               <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-plum-soft">
                 <label className="flex min-h-8 items-center gap-2">
-                  <input type="checkbox" className="size-4 accent-rose" checked={voice.readAloud} onChange={(e) => { voiceStore.set((v) => ({ ...v, readAloud: e.target.checked })); if (!e.target.checked) { stopSpeaking(); setSpeaking(false); } }} />
+                  <input type="checkbox" className="size-4 accent-rose" checked={voice.readAloud} onChange={(e) => toggleReadAloud(e.target.checked)} />
                   Read replies aloud
                 </label>
                 {voice.agreed && (

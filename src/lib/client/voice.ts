@@ -40,8 +40,10 @@ export function useDictation(onText: (text: string) => void) {
     try { r.start(); setListening(true); } catch { setError("Voice input could not start. You can type instead."); }
   }, [onText]);
   const stop = useCallback(() => current.current?.stop(), []);
+  /** Ends without a final result, so words already sent do not come back into the text box. */
+  const cancel = useCallback(() => current.current?.abort(), []);
   useEffect(() => () => current.current?.abort(), []);
-  return { supported, listening, error, start, stop };
+  return { supported, listening, error, start, stop, cancel };
 }
 
 /** Reads a reply aloud, if the browser can. */

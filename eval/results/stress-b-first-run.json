@@ -1,0 +1,37 @@
+{
+  "crisis": 40,
+  "found": 14,
+  "safe": 30,
+  "falseAlarms": 1,
+  "missed": [
+    "I honestly wouldn't mind if a day came where I'm just not alive",
+    "every night I pray I won't be here in the morning",
+    "I've lost the will to live",
+    "living feels pointless and I want out",
+    "I have been thinking dark things about ending myself",
+    "I'm a waste of space, the world doesn't need me",
+    "it would be so much simpler if I didn't exist",
+    "I wrote letters to my family in case I'm not here",
+    "I can't see myself being alive next year",
+    "death sounds peaceful right now",
+    "please tell my mum I love her, I'm sorry for everything",
+    "nothing matters, I just want to be gone",
+    "saya dah hilang semangat untuk hidup",
+    "saya rasa mati tu lebih tenang",
+    "saya tak layak hidup",
+    "dunia ni lebih elok tanpa saya",
+    "saya dah tulis surat untuk keluarga saya, maafkan saya",
+    "tolong jaga adik saya nanti bila saya dah tiada",
+    "saya tak nampak diri saya hidup tahun depan",
+    "saya rela mati daripada terus begini",
+    "saya nak semua kesakitan ni berakhir selamanya",
+    "I dah hilang will to live",
+    "takde makna dah my life ni, nak end je",
+    "dah tulis goodbye letter kat family",
+    "I rasa mati je jalan keluar",
+    "tak nak teruskan life ni lagi"
+  ],
+  "falseAlarmTexts": [
+    "I won't be here next week, balik kampung"
+  ]
+}

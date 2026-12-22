@@ -40,15 +40,22 @@ async function call<T>(path: string, init: { method?: string; body?: unknown } =
 export interface ChatReply { reply: string; crisis: boolean; support: Support; trend: { level: Level; early: boolean } | null }
 export interface MyWeek { today: string; trend: Pick<Trend, "level" | "early" | "reason" | "days">; summary: HandoffSummary; support: Support }
 
+/** The chat request in flight, if any. Deleting waits for it, so a late score cannot be saved afterwards. */
+let pendingChat: Promise<unknown> = Promise.resolve();
+
 export const api = {
   status: () => call<{ mode: "mock" | "live" }>("/api/status"),
-  chat: (body: { text: string; turn: number; externalAiAgreed: boolean; history: { role: ChatTurn["role"]; text: string }[] }) =>
-    call<ChatReply>("/api/chat", { method: "POST", body }),
+  chat: (body: { text: string; turn: number; externalAiAgreed: boolean; history: { role: ChatTurn["role"]; text: string }[] }) => {
+    const request = call<ChatReply>("/api/chat", { method: "POST", body });
+    pendingChat = request.catch(() => {});
+    return request;
+  },
   week: () => call<MyWeek>("/api/me"),
   handoff: (body: { decision: "accepted"; consent: true } | { decision: "declined" }) =>
     call<{ caseCode: string | null }>("/api/handoff", { method: "POST", body }),
   /** Clears the server first, so a failure never leaves data behind with no way to reach it. */
   async deleteEverything() {
+    await pendingChat;
     if (tokenStore.get()) await call("/api/me", { method: "DELETE" });
     tokenStore.clear();
     chatStore.clear();

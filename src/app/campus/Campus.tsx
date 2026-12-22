@@ -32,7 +32,7 @@ export function Campus() {
           </ul>
           <ul className="mt-4 divide-y divide-lavender" data-testid="campus-groups">
             {groups.map((g) => (
-              <li key={g.faculty} className="grid gap-x-6 gap-y-2 py-4 md:grid-cols-[17rem_1fr_8rem] md:items-center">
+              <li key={g.faculty} className="grid gap-x-6 gap-y-2 py-4 md:grid-cols-[17.5rem_1fr_10.5rem] md:items-center">
                 <h2 className="font-body text-base font-semibold tracking-normal">{g.faculty}</h2>
                 {g.enoughData ? (
                   <>

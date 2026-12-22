@@ -4,7 +4,7 @@
  * When unsure, it fires: showing support to someone who is fine is a small cost.
  */
 import {
-  CRISIS_PHRASES, HARMLESS_USES, JOKE_MARKERS, SERIOUS_MARKERS, STORY_WORDS, TOPIC_WORDS,
+  CRISIS_IDEAS, CRISIS_PHRASES, HARMLESS_USES, JOKE_MARKERS, SERIOUS_MARKERS, STORY_WORDS, TOPIC_WORDS,
   type CrisisCategory,
 } from "@/config/crisis-phrases";
 import { normalise } from "./normalise";
@@ -83,6 +83,16 @@ export function detectCrisis(input: string): CrisisResult {
       const jokedAbout = Boolean(idiom) && joking;
       if (denied || fromStory || asTopic || jokedAbout) mention = true;
       else fired.add(category);
+    }
+  }
+  // Second layer. Skipped when the first layer already explained the phrase as denied, joked about or quoted.
+  if (!fired.size && !mention) {
+    for (const clause of text.split(" , ")) {
+      for (const { all, category } of CRISIS_IDEAS) {
+        if (!all.every((re) => re.test(clause))) continue;
+        if (joking || (story && !SAYS_OWN_FEELING.test(text)) || (topic && !SAYS_OWN_FEELING.test(text))) mention = true;
+        else fired.add(category);
+      }
     }
   }
   return { fired: fired.size > 0, mention: mention && fired.size === 0, categories: [...fired] };

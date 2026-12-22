@@ -20,9 +20,9 @@ export function SupportCard({ support, onDecline }: { support: Support; onDeclin
       <p className="mt-1">
         {high
           ? "A counselor could take some of the weight. I can prepare a short summary, so you don't have to start from the beginning."
-          : "Would it help to book a time with a counselor? You'd see exactly what gets shared before you agree. I'll check in with you tomorrow either way."}
+          : "Would it help to book a time with a counselor? You'd see exactly what gets shared before you agree. When you come back, I'll ask how things are."}
       </p>
-      {support.tip && <p className="mt-2 text-sm text-plum-soft"><strong>For tonight:</strong> {support.tip}</p>}
+      {support.tip && <p className="mt-2 text-sm text-plum-soft"><strong>Something small to try:</strong> {support.tip}</p>}
       <div className="mt-3 flex flex-wrap gap-2">
         <Link href="/handoff" className="btn btn-main">{high ? "Show me how it works" : "See how booking works"}</Link>
         <button className="btn btn-line" onClick={onDecline}>Not now</button>

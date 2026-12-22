@@ -17,7 +17,8 @@
     "test:e2e": "playwright test",
     "eval": "tsx scripts/eval.ts",
     "scan:secrets": "secretlint \"**/*\"",
-    "eval:split": "tsx scripts/make-split.ts"
+    "eval:split": "tsx scripts/make-split.ts",
+    "eval:stress": "tsx scripts/stress.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.2",

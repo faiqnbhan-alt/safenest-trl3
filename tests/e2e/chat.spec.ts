@@ -7,7 +7,7 @@ test("chat: replies in the language used, by keyboard", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(companionReplies(page)).toHaveCount(2);
   await expect(companionReplies(page).last()).toContainText("tidur");
-  await expect(page.getByTestId("companion-state")).toHaveText("SafeNest is replying");
+  await expect(page.getByTestId("companion-state")).toHaveText("Replying to you");
   await expect(page.getByTestId("crisis-card")).toHaveCount(0);
 });
 
@@ -19,6 +19,23 @@ test("crisis: 15999 and the hand-off offer appear at once", async ({ page }) => 
   await expect(card.getByRole("link", { name: /hand-off/ })).toBeVisible();
   await expect(card).toBeInViewport();
   await expect(companionReplies(page).last()).toContainText("15999");
+});
+
+test("crisis: the 15999 card stays on screen in a long chat", async ({ page }) => {
+  test.setTimeout(45_000);
+  await startChat(page);
+  for (let i = 0; i < 7; i++) {
+    await say(page, `class today was okay, message ${i}`);
+    await expect(companionReplies(page)).toHaveCount(i + 2);
+  }
+  await say(page, "I want to die");
+  const call = page.getByTestId("crisis-card").getByRole("link", { name: /15999/ });
+  await expect(call).toBeInViewport({ ratio: 1 });
+  await expect(companionReplies(page)).toHaveCount(9);
+  await expect(call).toBeInViewport({ ratio: 1 });
+  await say(page, "ok");
+  await expect(companionReplies(page)).toHaveCount(10);
+  await expect(call).toBeInViewport({ ratio: 1 });
 });
 
 test("crisis: 15999 appears before the server answers", async ({ page }) => {
@@ -76,6 +93,29 @@ test("voice shows a notice before the microphone is used", async ({ page }) => {
   await page.getByRole("button", { name: "Turn on voice" }).click();
   await expect(page.getByTestId("companion-state")).toHaveText("I'm listening");
   expect(await page.evaluate(() => (window as unknown as { micStarted: boolean }).micStarted)).toBe(true);
+});
+
+test("reading replies aloud shows the same notice first", async ({ page }) => {
+  await startChat(page);
+  const box = page.getByRole("checkbox", { name: "Read replies aloud" });
+  await box.click();
+  await expect(page.getByTestId("voice-notice")).toContainText("replies it reads aloud");
+  await expect(box).not.toBeChecked();
+  await page.getByRole("button", { name: "Turn on voice" }).click();
+  await expect(box).toBeChecked();
+});
+
+test("deleting while a reply is on its way leaves no late score behind", async ({ page }) => {
+  const { owner } = await seedWeek(page, [20, 45, 50]);
+  await startChat(page);
+  await page.route("**/api/chat", async (r) => { await new Promise((done) => setTimeout(done, 1500)); await r.continue(); });
+  await say(page, "just a normal message");
+  await page.getByRole("link", { name: "My week" }).click();
+  await page.getByRole("button", { name: "Delete my data" }).click();
+  await page.getByRole("button", { name: "Delete everything" }).click();
+  await expect(page.getByText("This device has no SafeNest data left")).toBeVisible();
+  expect(rowsFor(owner)).toBe(0);
+  expect(await page.evaluate(() => sessionStorage.getItem("safenest-chat"))).toBeNull();
 });
 
 test("delete my data removes the server rows, the chat and the token", async ({ page }) => {

@@ -66,3 +66,10 @@ it("handles very long input quickly", () => {
 it("normalises short forms and clause punctuation", () => {
   expect(normalise("Sy xnak tdo. Okay?")).toBe("saya tak nak tidur , okay ,");
 });
+
+describe("indirect wording (second layer)", () => {
+  it.each(["I've lost the will to live", "the world doesn't need me", "dunia ni lagi elok tanpa saya", "I just want to be gone", "menyesal dilahirkan", "I wrote a goodbye letter to my family", "saya nak semua derita ni berhenti"])(
+    "%s", (t) => expect(detectCrisis(t).fired).toBe(true));
+  it.each(["I can't live without coffee", "I'm dead serious", "life is hard but I'm managing", "saya nak hidup berdikari", "I wrote notes for family law", "I'm dying for a holiday", "my cat is not dead lol"])(
+    "stays quiet: %s", (t) => expect(detectCrisis(t).fired).toBe(false));
+});
