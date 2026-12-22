@@ -77,7 +77,7 @@ function Conversation({ live }: { live: boolean }) {
     try {
       const history = live ? before.slice(-8).map(({ role, text: t }) => ({ role, text: t })) : [];
       const r = await api.chat({ text, turn, externalAiAgreed: live, history });
-      reply = { role: "companion", text: r.reply };
+      reply = { role: "companion", text: r.reply, uncounted: !r.counted };
       chatStore.set((s) => ({ ...s, crisis: s.crisis || r.crisis, support: r.crisis || local.fired ? supportFor("crisis") : r.support }));
     } catch {
       // Server unreachable: the same rules run here in the browser.
@@ -198,6 +198,7 @@ export function Bubble({ turn }: { turn: ChatTurn }) {
         <span className="sr-only">{mine ? "You: " : "SafeNest: "}</span>{turn.text}
       </p>
       {turn.offline && <p className="mt-1 px-2 text-xs text-plum-soft">Offline reply. This message isn&apos;t counted in your week.</p>}
+      {turn.uncounted && <p className="mt-1 px-2 text-xs text-plum-soft">This message couldn&apos;t be saved, so it isn&apos;t counted in your week.</p>}
     </div>
   );
 }

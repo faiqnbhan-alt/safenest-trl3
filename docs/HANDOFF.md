@@ -19,7 +19,7 @@ Open <http://localhost:3000/demo> and press **Play Khyra's week**. It takes abou
 - Daily levels, 3-7 day trend, and the Low, Medium, High and Crisis responses
 - Hand-off: consent, anonymous summary, simulated code, and declining
 - Student week, campus view with the 30+ rule, Khyra demo, reset and data deletion
-- 273 unit tests and 50 browser tests (desktop and mobile), run on this laptop and in GitHub Actions
+- 274 unit tests and 54 browser tests (desktop and mobile), run on this laptop and in GitHub Actions
 - A fresh clone, following the README, installs, builds, passes the unit tests and plays the demo
 
 ## What does not work, or was not tested

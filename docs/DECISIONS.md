@@ -24,3 +24,5 @@ Choices made while building without supervision. Newest last.
 | 18 | Engine frozen in commit `56fad48`, then held-out run once. Its one false alarm ("mati aku gelak...") was **not** fixed afterwards | Fixing it would turn held-out data into development data |
 | 19 | CI also runs the browser tests and checks that the committed report matches the script | Stops the numbers in the README drifting from the code |
 | 20 | After the held-out run, only the choice of prepared reply was changed (grief and family at Low) | Found while making the counselor checklist. It does not affect any score, and `npm run eval` confirms identical predictions |
+| 21 | The server waits up to 2 seconds for a busy database, and the chat says when a message couldn't be counted | One browser test failed once in a full run. The cause was a real bug: a busy file silently lost the score. A test now reproduces it |
+| 22 | `npm start` and `npm run dev` listen on this laptop only | The prototype has no rate limits, so it should not be open to the local network |

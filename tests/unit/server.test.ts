@@ -23,6 +23,13 @@ beforeEach(async () => {
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
 describe("chat API", () => {
+  it("still replies and shows crisis support when nothing can be saved", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(getDb(), "prepare").mockImplementation(() => { throw new Error("database is locked"); });
+    expect(await say("I want to die")).toMatchObject({ crisis: true, counted: false, support: { helpline: true, offer: "handoff" } });
+    expect(await say("had a normal day")).toMatchObject({ crisis: false, counted: false });
+  });
+
   it("rejects a missing or malformed token, and bad input", async () => {
     expect((await chat(req("POST", { text: "hi" }, null))).status).toBe(401);
     expect((await chat(req("POST", { text: "hi" }, "faiq"))).status).toBe(401);

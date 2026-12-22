@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { companionReplies, rowsFor, say, seedWeek, startChat } from "./helpers";
+import { companionReplies, lockDatabase, rowsFor, say, seedWeek, startChat } from "./helpers";
 
 test("chat: replies in the language used, by keyboard", async ({ page }) => {
   await startChat(page);
@@ -103,6 +103,30 @@ test("reading replies aloud shows the same notice first", async ({ page }) => {
   await expect(box).not.toBeChecked();
   await page.getByRole("button", { name: "Turn on voice" }).click();
   await expect(box).toBeChecked();
+});
+
+test("a score is still saved when the database is briefly busy", async ({ page }) => {
+  const { owner } = await seedWeek(page, [20, 45, 50]);
+  await startChat(page);
+  const release = lockDatabase();
+  try {
+    await say(page, "just a normal message");
+    await page.waitForTimeout(500);
+  } finally {
+    release();
+  }
+  await expect(companionReplies(page)).toHaveCount(2);
+  expect(rowsFor(owner)).toBe(4);
+});
+
+test("says so when a message could not be counted", async ({ page }) => {
+  await page.route("**/api/chat", async (r) => {
+    const response = await r.fetch();
+    await r.fulfill({ response, json: { ...(await response.json()), counted: false } });
+  });
+  await startChat(page);
+  await say(page, "just a normal message");
+  await expect(page.getByText("isn't counted in your week")).toBeVisible();
 });
 
 test("deleting while a reply is on its way leaves no late score behind", async ({ page }) => {

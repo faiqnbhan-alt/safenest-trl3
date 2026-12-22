@@ -5,7 +5,7 @@ import type { Level } from "@/lib/risk/schema";
 import type { Trend } from "@/lib/risk/trend";
 import { createStore } from "./store";
 
-export interface ChatTurn { id: number; role: "user" | "companion"; text: string; offline?: boolean }
+export interface ChatTurn { id: number; role: "user" | "companion"; text: string; offline?: boolean; uncounted?: boolean }
 export interface ChatState { turns: ChatTurn[]; crisis: boolean; support: Support | null }
 
 /** The random on-device token. The only thing that links a browser to its scores. */
@@ -37,7 +37,7 @@ async function call<T>(path: string, init: { method?: string; body?: unknown } =
   return (await res.json()) as T;
 }
 
-export interface ChatReply { reply: string; crisis: boolean; support: Support; trend: { level: Level; early: boolean } | null }
+export interface ChatReply { reply: string; crisis: boolean; counted: boolean; support: Support; trend: { level: Level; early: boolean } | null }
 export interface MyWeek { today: string; trend: Pick<Trend, "level" | "early" | "reason" | "days">; summary: HandoffSummary; support: Support }
 
 /** The chat request in flight, if any. Deleting waits for it, so a late score cannot be saved afterwards. */

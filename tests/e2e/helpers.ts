@@ -34,3 +34,9 @@ export function rowsFor(owner: string): number {
   db.close();
   return n;
 }
+/** Holds the database write lock, as another process would, until the returned function is called. */
+export function lockDatabase(): () => void {
+  const db = new DatabaseSync("data/e2e.db", { timeout: 5000 });
+  db.exec("BEGIN IMMEDIATE");
+  return () => { db.exec("COMMIT"); db.close(); };
+}

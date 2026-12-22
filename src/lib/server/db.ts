@@ -29,7 +29,8 @@ const cache = globalThis as unknown as { safenestDb?: DatabaseSync };
 
 export function openDb(path: string): DatabaseSync {
   if (path !== ":memory:") mkdirSync(dirname(resolve(path)), { recursive: true });
-  const db = new DatabaseSync(path);
+  // Waits briefly when another process is writing. Without this, a busy file loses the score at once.
+  const db = new DatabaseSync(path, { timeout: 2000 });
   db.exec(SCHEMA);
   return db;
 }

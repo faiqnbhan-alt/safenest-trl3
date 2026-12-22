@@ -51,6 +51,8 @@ export async function POST(req: Request) {
     reply: handled.reply,
     source: handled.source,
     crisis: handled.score.crisis,
+    /** False when the score could not be saved, so the screen can say so. */
+    counted: trend !== null,
     trend: trend && { level: trend.level, early: trend.early },
     support: supportFor(escalation, { topics: handled.score.topics, declinedRecently: declined }),
   });
