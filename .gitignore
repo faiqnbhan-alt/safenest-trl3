@@ -1,0 +1,26 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# dependencies and builds
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# local data (never commit conversations)
+/data/
+*.db
+*.db-*
+*.sqlite*
+
+# test output
+/test-results/
+/playwright-report/
+/coverage/
+
+# machine-specific
+.claude/settings.local.json
+.DS_Store
