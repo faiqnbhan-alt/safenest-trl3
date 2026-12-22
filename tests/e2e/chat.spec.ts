@@ -1,0 +1,104 @@
+import { expect, test } from "@playwright/test";
+import { companionReplies, rowsFor, say, seedWeek, startChat } from "./helpers";
+
+test("chat: replies in the language used, by keyboard", async ({ page }) => {
+  await startChat(page);
+  await page.getByLabel("Your message").fill("tak boleh tidur semalam");
+  await page.keyboard.press("Enter");
+  await expect(companionReplies(page)).toHaveCount(2);
+  await expect(companionReplies(page).last()).toContainText("tidur");
+  await expect(page.getByTestId("companion-state")).toHaveText("SafeNest is replying");
+  await expect(page.getByTestId("crisis-card")).toHaveCount(0);
+});
+
+test("crisis: 15999 and the hand-off offer appear at once", async ({ page }) => {
+  await startChat(page);
+  await say(page, "aku dah tak nak hidup");
+  const card = page.getByTestId("crisis-card");
+  await expect(card.getByRole("link", { name: /15999/ })).toHaveAttribute("href", "tel:15999");
+  await expect(card.getByRole("link", { name: /hand-off/ })).toBeVisible();
+  await expect(card).toBeInViewport();
+  await expect(companionReplies(page).last()).toContainText("15999");
+});
+
+test("crisis: 15999 appears before the server answers", async ({ page }) => {
+  await startChat(page);
+  await page.route("**/api/chat", () => {}); // never answers
+  await say(page, "I want to end my life");
+  await expect(page.getByTestId("crisis-card")).toBeVisible({ timeout: 1000 });
+});
+
+for (const [name, handler] of [
+  ["the server returns an error", { status: 500, body: "boom" }],
+  ["the server returns broken JSON", { status: 200, contentType: "application/json", body: "{oops" }],
+] as const) {
+  test(`crisis: 15999 still shows when ${name}`, async ({ page }) => {
+    await startChat(page);
+    await page.route("**/api/chat", (r) => r.fulfill(handler));
+    await say(page, "I want to end my life");
+    await expect(page.getByTestId("crisis-card")).toBeVisible();
+    await expect(companionReplies(page).last()).toContainText("15999");
+  });
+}
+
+test("crisis: 15999 still shows with no connection at all", async ({ page, context }) => {
+  await startChat(page);
+  await context.setOffline(true);
+  await say(page, "saya nak mati");
+  await expect(page.getByTestId("crisis-card")).toBeVisible();
+  await expect(companionReplies(page).last()).toContainText("15999");
+  await expect(page.getByText("Offline reply")).toBeVisible();
+});
+
+test("live mode explains the external AI provider before any chat", async ({ page }) => {
+  await page.route("**/api/status", (r) => r.fulfill({ json: { mode: "live" } }));
+  await page.goto("/chat");
+  await expect(page.getByTestId("live-notice")).toContainText("Google Gemini");
+  const start = page.getByRole("button", { name: "Start with AI replies" });
+  await expect(start).toBeDisabled();
+  await page.getByRole("checkbox").check();
+  await expect(start).toBeEnabled();
+  await page.getByRole("button", { name: "Use offline replies instead" }).click();
+  const sent = page.waitForRequest("**/api/chat");
+  await say(page, "hello");
+  expect((await sent).postDataJSON().externalAiAgreed).toBe(false);
+});
+
+test("voice shows a notice before the microphone is used", async ({ page }) => {
+  await page.addInitScript(() => {
+    class Fake { start() { (window as unknown as { micStarted: boolean }).micStarted = true; } stop() {} abort() {} }
+    Object.assign(window, { SpeechRecognition: Fake, webkitSpeechRecognition: Fake, micStarted: false });
+  });
+  await startChat(page);
+  await page.getByRole("button", { name: "Speak instead of typing" }).click();
+  await expect(page.getByTestId("voice-notice")).toContainText("external company");
+  expect(await page.evaluate(() => (window as unknown as { micStarted: boolean }).micStarted)).toBe(false);
+  await page.getByRole("button", { name: "Turn on voice" }).click();
+  await expect(page.getByTestId("companion-state")).toHaveText("I'm listening");
+  expect(await page.evaluate(() => (window as unknown as { micStarted: boolean }).micStarted)).toBe(true);
+});
+
+test("delete my data removes the server rows, the chat and the token", async ({ page }) => {
+  const { owner } = await seedWeek(page, [20, 45, 50]);
+  await startChat(page);
+  await say(page, "just a normal message");
+  await expect(companionReplies(page)).toHaveCount(2);
+  expect(rowsFor(owner)).toBe(4);
+  await page.goto("/me");
+  await page.getByRole("button", { name: "Delete my data" }).click();
+  await page.getByRole("button", { name: "Delete everything" }).click();
+  await expect(page.getByText("This device has no SafeNest data left")).toBeVisible();
+  await expect(page.getByText("Nothing here yet")).toBeVisible();
+  expect(rowsFor(owner)).toBe(0);
+  expect(await page.evaluate(() => sessionStorage.getItem("safenest-chat"))).toBeNull();
+});
+
+test("a failed delete says so and keeps the token, so it can be retried", async ({ page }) => {
+  await seedWeek(page, [20, 45, 50]);
+  await page.goto("/me");
+  await page.route("**/api/me", (r) => (r.request().method() === "DELETE" ? r.abort() : r.continue()));
+  await page.getByRole("button", { name: "Delete my data" }).click();
+  await page.getByRole("button", { name: "Delete everything" }).click();
+  await expect(page.getByText("Nothing was deleted")).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem("safenest-token"))).toBeTruthy();
+});

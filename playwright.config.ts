@@ -6,6 +6,8 @@ export default defineConfig({
   testDir: "tests/e2e",
   forbidOnly: !!process.env.CI,
   reporter: "list",
+  fullyParallel: true,
+  workers: process.env.CI ? 2 : 6,
   use: { baseURL: `http://localhost:${PORT}`, trace: "retain-on-failure" },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },

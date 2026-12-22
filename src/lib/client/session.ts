@@ -1,0 +1,58 @@
+"use client";
+import type { Support } from "@/lib/support";
+import type { HandoffSummary } from "@/lib/handoff";
+import type { Level } from "@/lib/risk/schema";
+import type { Trend } from "@/lib/risk/trend";
+import { createStore } from "./store";
+
+export interface ChatTurn { id: number; role: "user" | "companion"; text: string; offline?: boolean }
+export interface ChatState { turns: ChatTurn[]; crisis: boolean; support: Support | null }
+
+/** The random on-device token. The only thing that links a browser to its scores. */
+export const tokenStore = createStore<string>("safenest-token", "local", "");
+/** The conversation lives in this browser tab only and disappears when the tab closes. */
+export const chatStore = createStore<ChatState>("safenest-chat", "session", { turns: [], crisis: false, support: null });
+export type Agreement = "none" | "mock" | "live";
+export const agreementStore = createStore<Agreement>("safenest-agreement", "session", "none");
+export const voiceStore = createStore<{ agreed: boolean; readAloud: boolean }>("safenest-voice", "session", { agreed: false, readAloud: false });
+
+function newToken(): string {
+  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16)); // plain-http fallback
+  b[6] = (b[6]! & 0x0f) | 0x40;
+  b[8] = (b[8]! & 0x3f) | 0x80;
+  const h = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}
+
+async function call<T>(path: string, init: { method?: string; body?: unknown } = {}, timeoutMs = 20_000): Promise<T> {
+  if (!tokenStore.get()) tokenStore.set(newToken());
+  const res = await fetch(path, {
+    method: init.method ?? "GET",
+    headers: { "content-type": "application/json", "x-safenest-token": tokenStore.get() },
+    body: init.body === undefined ? undefined : JSON.stringify(init.body),
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!res.ok) throw new Error(String(res.status));
+  return (await res.json()) as T;
+}
+
+export interface ChatReply { reply: string; crisis: boolean; support: Support; trend: { level: Level; early: boolean } | null }
+export interface MyWeek { today: string; trend: Pick<Trend, "level" | "early" | "reason" | "days">; summary: HandoffSummary; support: Support }
+
+export const api = {
+  status: () => call<{ mode: "mock" | "live" }>("/api/status"),
+  chat: (body: { text: string; turn: number; externalAiAgreed: boolean; history: { role: ChatTurn["role"]; text: string }[] }) =>
+    call<ChatReply>("/api/chat", { method: "POST", body }),
+  week: () => call<MyWeek>("/api/me"),
+  handoff: (body: { decision: "accepted"; consent: true } | { decision: "declined" }) =>
+    call<{ caseCode: string | null }>("/api/handoff", { method: "POST", body }),
+  /** Clears the server first, so a failure never leaves data behind with no way to reach it. */
+  async deleteEverything() {
+    if (tokenStore.get()) await call("/api/me", { method: "DELETE" });
+    tokenStore.clear();
+    chatStore.clear();
+    agreementStore.clear();
+    voiceStore.clear();
+  },
+};

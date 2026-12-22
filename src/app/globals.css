@@ -1,1 +1,54 @@
 @import "tailwindcss";
+
+@theme {
+  --color-plum: #3a1131;
+  --color-plum-deep: #290a22;
+  --color-plum-soft: #6b4661;
+  --color-pink: #d6457c;
+  --color-rose: #a82a5c;
+  --color-blush: #f2a3c0;
+  --color-lavender: #ece2f8;
+  --color-lilac: #b39ddf;
+  --color-cream: #fff9f1;
+  --font-heading: "Poppins", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html { background: var(--color-cream); color: var(--color-plum); font-family: var(--font-body); }
+  h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, a, summary, input, textarea { touch-action: manipulation; }
+  button:not(:disabled), summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-pink); outline-offset: 3px; border-radius: 6px; }
+  .on-plum :focus-visible { outline-color: var(--color-blush); }
+}
+
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.55rem 1.25rem; border-radius: 999px; font-weight: 600; text-align: center; }
+  .btn-main { background: var(--color-plum); color: white; }
+  .btn-main:hover:not(:disabled) { background: var(--color-plum-deep); }
+  .btn-line { box-shadow: inset 0 0 0 1.5px var(--color-plum-soft); color: var(--color-plum); }
+  .btn-line:hover:not(:disabled) { background: var(--color-lavender); }
+  .btn-help { background: var(--color-rose); color: white; }
+  .btn-help:hover { background: #8d1f4b; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .link { text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+}
+
+/* The bird. All motion lives here so it can be switched off in one place. */
+.bird * { transform-box: fill-box; }
+.bird-body { transform-origin: 50% 100%; animation: breathe 4.2s ease-in-out infinite; }
+.bird-lid { transform-origin: 50% 0; transform: scaleY(0); animation: blink 5.4s infinite; }
+.bird-head { transform-origin: 50% 90%; transition: transform 0.45s ease; }
+.bird-beak { transform-origin: 50% 0; }
+.bird[data-state="listening"] .bird-head { transform: rotate(-9deg) translateY(-2px); }
+.bird[data-state="speaking"] .bird-beak { animation: talk 0.34s ease-in-out infinite alternate; }
+.bird[data-state="speaking"] .bird-head { transform: translateY(-3px); }
+@keyframes breathe { 50% { transform: scale(1.015, 1.03); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(0); } 96%, 98% { transform: scaleY(1); } }
+@keyframes talk { to { transform: scaleY(1.9); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
