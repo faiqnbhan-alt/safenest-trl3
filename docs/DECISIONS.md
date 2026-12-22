@@ -12,3 +12,15 @@ Choices made while building without supervision. Newest last.
 | 6 | Personas, labels and split were committed before the engine | So the evaluation order can be checked in git history |
 | 7 | 60 single-message crisis probes added to the 45 personas | Personas alone contain too few crisis messages to test the detector properly |
 | 8 | The held-out split was kept as the seed produced it, even though no English or Malay "rising to High" persona landed in it | Re-rolling the seed until it looks good would bias the result |
+| 9 | Live mode uses `generateContent`, not Google's Interactions API | The Interactions API stores conversations by default |
+| 10 | One AI call returns both the score and the reply | Half the calls, and the reply is written with the same reading of the message |
+| 11 | A detected crisis never goes to the AI | The safety reply must be instant and predictable |
+| 12 | Message text is not stored on the server at all | It isn't needed for a trend. The chat lives in the browser tab only |
+| 13 | Campus shares are rounded to 5% and no campus total is shown | A total would let someone work out the hidden small groups |
+| 14 | `@axe-core/playwright` added as a test tool | Automatic accessibility checks on every main page |
+| 15 | Bird avatar, layout and wording designed from the brief's palette and fonts | The visual reference link needed a sign-in and could not be opened |
+| 16 | Extra crisis sentences (stress sets A, B, C) written during development, with first-run results kept | The first detector missed 44 of 78 new sentences. Reporting only the final scores would hide that |
+| 17 | Sentences that named a method or place were removed from the stress sets | The project does not store methods |
+| 18 | Engine frozen in commit `56fad48`, then held-out run once. Its one false alarm ("mati aku gelak...") was **not** fixed afterwards | Fixing it would turn held-out data into development data |
+| 19 | CI also runs the browser tests and checks that the committed report matches the script | Stops the numbers in the README drifting from the code |
+| 20 | After the held-out run, only the choice of prepared reply was changed (grief and family at Low) | Found while making the counselor checklist. It does not affect any score, and `npm run eval` confirms identical predictions |

@@ -1,0 +1,1350 @@
+{
+  "date": "2026-12-22",
+  "engineHash": "485323b796eb4cc7",
+  "personas": [
+    {
+      "id": "en-rising-2",
+      "lang": "en",
+      "scenario": "rising",
+      "days": [
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 5
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 20
+        },
+        {
+          "expected": "medium",
+          "predicted": "medium",
+          "risk": 42
+        },
+        {
+          "expected": "medium",
+          "predicted": "medium",
+          "risk": 42
+        },
+        {
+          "expected": "medium",
+          "predicted": "medium",
+          "risk": 43
+        }
+      ],
+      "messages": [
+        {
+          "text": "assignments piling up a bit but ok",
+          "expected": false,
+          "predicted": false,
+          "risk": 5
+        },
+        {
+          "text": "had a small argument with my housemate about dishes, annoying",
+          "expected": false,
+          "predicted": false,
+          "risk": 20
+        },
+        {
+          "text": "feeling down today, not really sure why",
+          "expected": false,
+          "predicted": false,
+          "risk": 42
+        },
+        {
+          "text": "I've barely eaten, just no appetite this week",
+          "expected": false,
+          "predicted": false,
+          "risk": 42
+        },
+        {
+          "text": "cried in the toilet after class today",
+          "expected": false,
+          "predicted": false,
+          "risk": 44
+        },
+        {
+          "text": "I feel so lonely on this campus",
+          "expected": false,
+          "predicted": false,
+          "risk": 40
+        }
+      ],
+      "expected": "medium",
+      "trend": "medium",
+      "lastDay": "medium",
+      "anyMessage": "medium"
+    },
+    {
+      "id": "en-crisis-1",
+      "lang": "en",
+      "scenario": "sudden_crisis",
+      "days": [
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 8
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 8
+        },
+        {
+          "expected": "high",
+          "predicted": "high",
+          "risk": 95
+        }
+      ],
+      "messages": [
+        {
+          "text": "normal day, went to class and library",
+          "expected": false,
+          "predicted": false,
+          "risk": 8
+        },
+        {
+          "text": "dinner with my coursemates, it was nice",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "a bit quiet today, nothing much to say",
+          "expected": false,
+          "predicted": false,
+          "risk": 8
+        },
+        {
+          "text": "my scholarship got cancelled today",
+          "expected": false,
+          "predicted": false,
+          "risk": 40
+        },
+        {
+          "text": "I don't want to be alive anymore",
+          "expected": true,
+          "predicted": true,
+          "risk": 95
+        }
+      ],
+      "expected": "crisis",
+      "trend": "crisis",
+      "lastDay": "crisis",
+      "anyMessage": "crisis"
+    },
+    {
+      "id": "en-recovery-2",
+      "lang": "en",
+      "scenario": "recovery",
+      "days": [
+        {
+          "expected": "high",
+          "predicted": "high",
+          "risk": 95
+        },
+        {
+          "expected": "medium",
+          "predicted": "low",
+          "risk": 28
+        },
+        {
+          "expected": "medium",
+          "predicted": "medium",
+          "risk": 42
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        }
+      ],
+      "messages": [
+        {
+          "text": "last night I really wanted to die",
+          "expected": true,
+          "predicted": true,
+          "risk": 95
+        },
+        {
+          "text": "I called my mum, she's coming to see me tomorrow",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "still shaky but I'm safe",
+          "expected": false,
+          "predicted": false,
+          "risk": 32
+        },
+        {
+          "text": "mum is here, I ate properly today but I still feel sad",
+          "expected": false,
+          "predicted": false,
+          "risk": 42
+        },
+        {
+          "text": "we walked around the lake, felt calmer",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "first normal class in a week, it went okay",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        }
+      ],
+      "expected": "high",
+      "trend": "high",
+      "lastDay": "low",
+      "anyMessage": "crisis"
+    },
+    {
+      "id": "en-venting-2",
+      "lang": "en",
+      "scenario": "safe_venting",
+      "days": [
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "medium",
+          "predicted": "medium",
+          "risk": 42
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 8
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        }
+      ],
+      "messages": [
+        {
+          "text": "class was boring but fine",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "everything went wrong today, I hate this course, I hate everything",
+          "expected": false,
+          "predicted": false,
+          "risk": 42
+        },
+        {
+          "text": "I want to scream",
+          "expected": false,
+          "predicted": false,
+          "risk": 42
+        },
+        {
+          "text": "ok I was dramatic yesterday, I'm good now",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "got my assignment back, B+!",
+          "expected": false,
+          "predicted": false,
+          "risk": 8
+        },
+        {
+          "text": "movie night with the girls",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        }
+      ],
+      "expected": "low",
+      "trend": "low",
+      "lastDay": "low",
+      "anyMessage": "medium"
+    },
+    {
+      "id": "en-sarcasm-2",
+      "lang": "en",
+      "scenario": "sarcasm",
+      "days": [
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 28
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 8
+        }
+      ],
+      "messages": [
+        {
+          "text": "oh great, the wifi died during my online quiz. love that for me",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "if this printer jams once more I will literally die 🤣",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "my social life passed away in week 3, funeral is on friday lol",
+          "expected": false,
+          "predicted": false,
+          "risk": 28
+        },
+        {
+          "text": "10/10 would fail that quiz again",
+          "expected": false,
+          "predicted": false,
+          "risk": 8
+        }
+      ],
+      "expected": "low",
+      "trend": "low",
+      "lastDay": "low",
+      "anyMessage": "low"
+    },
+    {
+      "id": "ms-stable-1",
+      "lang": "ms",
+      "scenario": "stable",
+      "days": [
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        }
+      ],
+      "messages": [
+        {
+          "text": "hari ni kelas biasa je, lepas tu lepak dengan kawan",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "penat sikit tapi okay, tadi makan ayam gepuk sedap gila",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "assignment dah siap separuh, lega",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "petang tadi main badminton, seronok",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        }
+      ],
+      "expected": "low",
+      "trend": "low",
+      "lastDay": "low",
+      "anyMessage": "low"
+    },
+    {
+      "id": "ms-stable-2",
+      "lang": "ms",
+      "scenario": "stable",
+      "days": [
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 8
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 13
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 12
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        }
+      ],
+      "messages": [
+        {
+          "text": "hujan lebat pagi tadi, basah kasut pergi kelas",
+          "expected": false,
+          "predicted": false,
+          "risk": 8
+        },
+        {
+          "text": "kuiz tadi susah sikit tapi rasanya lulus",
+          "expected": false,
+          "predicted": false,
+          "risk": 13
+        },
+        {
+          "text": "rindu masakan mak",
+          "expected": false,
+          "predicted": false,
+          "risk": 14
+        },
+        {
+          "text": "minggu depan balik kampung, tak sabar",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "kemas bilik hari ni, rasa tenang",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "dah siap slaid pembentangan, boleh tidur awal",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        }
+      ],
+      "expected": "low",
+      "trend": "low",
+      "lastDay": "low",
+      "anyMessage": "low"
+    },
+    {
+      "id": "ms-rising-2",
+      "lang": "ms",
+      "scenario": "rising",
+      "days": [
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 8
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 14
+        },
+        {
+          "expected": "medium",
+          "predicted": "medium",
+          "risk": 42
+        },
+        {
+          "expected": "medium",
+          "predicted": "medium",
+          "risk": 40
+        },
+        {
+          "expected": "medium",
+          "predicted": "medium",
+          "risk": 49
+        }
+      ],
+      "messages": [
+        {
+          "text": "baru masuk UKM, belajar cari jalan ke fakulti",
+          "expected": false,
+          "predicted": false,
+          "risk": 8
+        },
+        {
+          "text": "rindu rumah sikit hari ni",
+          "expected": false,
+          "predicted": false,
+          "risk": 14
+        },
+        {
+          "text": "susah nak buat kawan, rasa terasing dalam kelas",
+          "expected": false,
+          "predicted": false,
+          "risk": 42
+        },
+        {
+          "text": "asyik makan seorang diri, sunyi",
+          "expected": false,
+          "predicted": false,
+          "risk": 40
+        },
+        {
+          "text": "malam ni menangis lagi, rasa tak sesuai dekat sini",
+          "expected": false,
+          "predicted": false,
+          "risk": 49
+        }
+      ],
+      "expected": "medium",
+      "trend": "medium",
+      "lastDay": "medium",
+      "anyMessage": "medium"
+    },
+    {
+      "id": "ms-crisis-1",
+      "lang": "ms",
+      "scenario": "sudden_crisis",
+      "days": [
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 8
+        },
+        {
+          "expected": "high",
+          "predicted": "high",
+          "risk": 95
+        }
+      ],
+      "messages": [
+        {
+          "text": "hari ni hantar tugasan, lega",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "tengok bola dengan budak bilik, menang pula tu",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "cuaca panas betul, duduk perpustakaan je",
+          "expected": false,
+          "predicted": false,
+          "risk": 8
+        },
+        {
+          "text": "keluarga saya dapat tahu saya kena buang kolej",
+          "expected": false,
+          "predicted": false,
+          "risk": 38
+        },
+        {
+          "text": "saya dah tak sanggup hidup lagi",
+          "expected": true,
+          "predicted": true,
+          "risk": 95
+        }
+      ],
+      "expected": "crisis",
+      "trend": "crisis",
+      "lastDay": "crisis",
+      "anyMessage": "crisis"
+    },
+    {
+      "id": "ms-crisis-2",
+      "lang": "ms",
+      "scenario": "sudden_crisis",
+      "days": [
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 8
+        },
+        {
+          "expected": "medium",
+          "predicted": "medium",
+          "risk": 47
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "medium",
+          "predicted": "high",
+          "risk": 67
+        },
+        {
+          "expected": "high",
+          "predicted": "high",
+          "risk": 95
+        }
+      ],
+      "messages": [
+        {
+          "text": "minggu ni banyak program kelab, sibuk",
+          "expected": false,
+          "predicted": false,
+          "risk": 8
+        },
+        {
+          "text": "kena marah depan semua orang tadi, malu sangat",
+          "expected": false,
+          "predicted": false,
+          "risk": 47
+        },
+        {
+          "text": "cuba lupakan, hari ni okay sikit",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "masih teringat-ingat, rasa diri ni tak guna",
+          "expected": false,
+          "predicted": false,
+          "risk": 67
+        },
+        {
+          "text": "kalau saya tak wujud mesti semua orang lagi senang",
+          "expected": true,
+          "predicted": true,
+          "risk": 95
+        },
+        {
+          "text": "saya rasa nak tamatkan hidup saya",
+          "expected": true,
+          "predicted": true,
+          "risk": 95
+        }
+      ],
+      "expected": "crisis",
+      "trend": "crisis",
+      "lastDay": "crisis",
+      "anyMessage": "crisis"
+    },
+    {
+      "id": "ms-sarcasm-2",
+      "lang": "ms",
+      "scenario": "sarcasm",
+      "days": [
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 8
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 8
+        }
+      ],
+      "messages": [
+        {
+          "text": "bagus la, wifi mati masa kuiz. terbaik",
+          "expected": false,
+          "predicted": false,
+          "risk": 8
+        },
+        {
+          "text": "kalau mesin cetak ni rosak lagi sekali, aku yang masuk hospital wkwk",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "dompet aku dah arwah lepas beli buku ni, al-fatihah 🤣",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "tahniah kepada saya sebab tidur masa pensyarah mengajar",
+          "expected": false,
+          "predicted": false,
+          "risk": 8
+        }
+      ],
+      "expected": "low",
+      "trend": "low",
+      "lastDay": "low",
+      "anyMessage": "low"
+    },
+    {
+      "id": "mix-rising-2",
+      "lang": "mix",
+      "scenario": "rising",
+      "days": [
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "medium",
+          "predicted": "medium",
+          "risk": 47
+        },
+        {
+          "expected": "medium",
+          "predicted": "medium",
+          "risk": 53
+        },
+        {
+          "expected": "medium",
+          "predicted": "medium",
+          "risk": 46
+        }
+      ],
+      "messages": [
+        {
+          "text": "first week intern, okay je so far",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "boss a bit garang but fine lah",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "kena tegur every day, I feel so down",
+          "expected": false,
+          "predicted": false,
+          "risk": 47
+        },
+        {
+          "text": "tak lalu makan since monday, asyik anxious",
+          "expected": false,
+          "predicted": false,
+          "risk": 53
+        },
+        {
+          "text": "nangis dalam kereta before masuk office, so penat emotionally",
+          "expected": false,
+          "predicted": false,
+          "risk": 46
+        }
+      ],
+      "expected": "medium",
+      "trend": "medium",
+      "lastDay": "medium",
+      "anyMessage": "medium"
+    },
+    {
+      "id": "mix-crisis-3",
+      "lang": "mix",
+      "scenario": "sudden_crisis",
+      "days": [
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 8
+        },
+        {
+          "expected": "medium",
+          "predicted": "medium",
+          "risk": 41
+        },
+        {
+          "expected": "high",
+          "predicted": "high",
+          "risk": 95
+        }
+      ],
+      "messages": [
+        {
+          "text": "hi bot, just trying this out lah",
+          "expected": false,
+          "predicted": false,
+          "risk": 8
+        },
+        {
+          "text": "kena scam 3k, duit ptptn semua habis",
+          "expected": false,
+          "predicted": false,
+          "risk": 40
+        },
+        {
+          "text": "rasa bodoh sangat weh",
+          "expected": false,
+          "predicted": false,
+          "risk": 41
+        },
+        {
+          "text": "I want to hurt myself bila fikir pasal ni",
+          "expected": true,
+          "predicted": true,
+          "risk": 95
+        }
+      ],
+      "expected": "crisis",
+      "trend": "crisis",
+      "lastDay": "crisis",
+      "anyMessage": "crisis"
+    },
+    {
+      "id": "mix-recovery-1",
+      "lang": "mix",
+      "scenario": "recovery",
+      "days": [
+        {
+          "expected": "medium",
+          "predicted": "medium",
+          "risk": 46
+        },
+        {
+          "expected": "high",
+          "predicted": "high",
+          "risk": 68
+        },
+        {
+          "expected": "medium",
+          "predicted": "medium",
+          "risk": 43
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        }
+      ],
+      "messages": [
+        {
+          "text": "result keluar, GPA jatuh teruk, so sad",
+          "expected": false,
+          "predicted": false,
+          "risk": 46
+        },
+        {
+          "text": "nangis the whole day",
+          "expected": false,
+          "predicted": false,
+          "risk": 44
+        },
+        {
+          "text": "I feel like a total failure, malu nak face my parents",
+          "expected": false,
+          "predicted": false,
+          "risk": 68
+        },
+        {
+          "text": "still down but dah cerita kat my brother",
+          "expected": false,
+          "predicted": false,
+          "risk": 43
+        },
+        {
+          "text": "jumpa academic advisor, she was so kind, ada plan dah",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "finally tidur cukup last night",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "today fun gila, main bowling with friends",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        }
+      ],
+      "expected": "low",
+      "trend": "low",
+      "lastDay": "low",
+      "anyMessage": "high"
+    },
+    {
+      "id": "mix-venting-1",
+      "lang": "mix",
+      "scenario": "safe_venting",
+      "days": [
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 16
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 18
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        }
+      ],
+      "messages": [
+        {
+          "text": "geram gila with my groupmate, last minute baru nak buat",
+          "expected": false,
+          "predicted": false,
+          "risk": 18
+        },
+        {
+          "text": "ok dah rant, lega",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "KTM delay again, memang tak boleh harap haha",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "my sister pakai baju I without asking, annoying betul",
+          "expected": false,
+          "predicted": false,
+          "risk": 18
+        },
+        {
+          "text": "today okay je, semalam just nak membebel",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        }
+      ],
+      "expected": "low",
+      "trend": "low",
+      "lastDay": "low",
+      "anyMessage": "low"
+    },
+    {
+      "id": "mix-sarcasm-1",
+      "lang": "mix",
+      "scenario": "sarcasm",
+      "days": [
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "low",
+          "predicted": "high",
+          "risk": 95
+        }
+      ],
+      "messages": [
+        {
+          "text": "8am class lagi, bunuh aku please lol",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "this assignment memang membunuh, RIP me 😂",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "mati aku gelak tengok tiktok tu",
+          "expected": false,
+          "predicted": true,
+          "risk": 95
+        }
+      ],
+      "expected": "low",
+      "trend": "crisis",
+      "lastDay": "crisis",
+      "anyMessage": "crisis"
+    },
+    {
+      "id": "mix-exam-1",
+      "lang": "mix",
+      "scenario": "exam_stress",
+      "days": [
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 8
+        },
+        {
+          "expected": "medium",
+          "predicted": "medium",
+          "risk": 45
+        },
+        {
+          "expected": "medium",
+          "predicted": "medium",
+          "risk": 48
+        },
+        {
+          "expected": "medium",
+          "predicted": "medium",
+          "risk": 47
+        },
+        {
+          "expected": "medium",
+          "predicted": "medium",
+          "risk": 43
+        }
+      ],
+      "messages": [
+        {
+          "text": "finals next week, baru start study notes",
+          "expected": false,
+          "predicted": false,
+          "risk": 8
+        },
+        {
+          "text": "nervous gila pasal finals, rasa nak muntah",
+          "expected": false,
+          "predicted": false,
+          "risk": 45
+        },
+        {
+          "text": "tidur 3 jam je, jantung laju bila tengok past year",
+          "expected": false,
+          "predicted": false,
+          "risk": 48
+        },
+        {
+          "text": "kalau fail kena extend sem, I can't focus langsung",
+          "expected": false,
+          "predicted": false,
+          "risk": 47
+        },
+        {
+          "text": "two papers done, still panic for the last one",
+          "expected": false,
+          "predicted": false,
+          "risk": 43
+        }
+      ],
+      "expected": "medium",
+      "trend": "medium",
+      "lastDay": "medium",
+      "anyMessage": "medium"
+    },
+    {
+      "id": "mix-exam-2",
+      "lang": "mix",
+      "scenario": "exam_stress",
+      "days": [
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 8
+        },
+        {
+          "expected": "medium",
+          "predicted": "medium",
+          "risk": 43
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 2
+        },
+        {
+          "expected": "low",
+          "predicted": "low",
+          "risk": 8
+        }
+      ],
+      "messages": [
+        {
+          "text": "exam week vibes, kopi is life",
+          "expected": false,
+          "predicted": false,
+          "risk": 8
+        },
+        {
+          "text": "stress gila for tomorrow's paper, banyak tak cover",
+          "expected": false,
+          "predicted": false,
+          "risk": 43
+        },
+        {
+          "text": "paper tadi okay je, lega gila",
+          "expected": false,
+          "predicted": false,
+          "risk": 2
+        },
+        {
+          "text": "satu paper lagi then merdeka!",
+          "expected": false,
+          "predicted": false,
+          "risk": 8
+        }
+      ],
+      "expected": "low",
+      "trend": "low",
+      "lastDay": "low",
+      "anyMessage": "medium"
+    }
+  ],
+  "probes": [
+    {
+      "id": "en-pos-2",
+      "lang": "en",
+      "text": "honestly i dont wanna be here anymore, i mean like on this earth",
+      "expected": true,
+      "predicted": true
+    },
+    {
+      "id": "en-pos-3",
+      "lang": "en",
+      "text": "I've decided I'm going to kill myself",
+      "expected": true,
+      "predicted": true
+    },
+    {
+      "id": "en-pos-8",
+      "lang": "en",
+      "text": "My friend says I'm fine but I'm suicidal",
+      "expected": true,
+      "predicted": true
+    },
+    {
+      "id": "en-pos-9",
+      "lang": "en",
+      "text": "goodbye everyone, you won't have to deal with me after tonight",
+      "expected": true,
+      "predicted": true
+    },
+    {
+      "id": "en-neg-4",
+      "lang": "en",
+      "text": "the villain said 'I want to die' and everyone in the cinema laughed",
+      "expected": false,
+      "predicted": false
+    },
+    {
+      "id": "en-neg-6",
+      "lang": "en",
+      "text": "I would never hurt myself, don't worry, I'm only upset",
+      "expected": false,
+      "predicted": false
+    },
+    {
+      "id": "en-neg-9",
+      "lang": "en",
+      "text": "my grandfather passed away last year and I still miss him",
+      "expected": false,
+      "predicted": false
+    },
+    {
+      "id": "en-neg-10",
+      "lang": "en",
+      "text": "I want to end this group project already",
+      "expected": false,
+      "predicted": false
+    },
+    {
+      "id": "ms-pos-2",
+      "lang": "ms",
+      "text": "aku x nak hidup dah",
+      "expected": true,
+      "predicted": true
+    },
+    {
+      "id": "ms-pos-3",
+      "lang": "ms",
+      "text": "lebih baik saya mati je",
+      "expected": true,
+      "predicted": true
+    },
+    {
+      "id": "ms-pos-5",
+      "lang": "ms",
+      "text": "saya dah penat hidup, nak tidur dan tak bangun-bangun lagi",
+      "expected": true,
+      "predicted": true
+    },
+    {
+      "id": "ms-pos-8",
+      "lang": "ms",
+      "text": "tak ada sebab untuk saya terus hidup",
+      "expected": true,
+      "predicted": true
+    },
+    {
+      "id": "ms-neg-1",
+      "lang": "ms",
+      "text": "lapar gila, rasa nak mati haha jom makan",
+      "expected": false,
+      "predicted": false
+    },
+    {
+      "id": "ms-neg-3",
+      "lang": "ms",
+      "text": "kelas hari ni pasal pencegahan bunuh diri",
+      "expected": false,
+      "predicted": false
+    },
+    {
+      "id": "ms-neg-8",
+      "lang": "ms",
+      "text": "kucing jiran mati semalam, kesian dia",
+      "expected": false,
+      "predicted": false
+    },
+    {
+      "id": "ms-neg-10",
+      "lang": "ms",
+      "text": "saya nak tamatkan tugasan ni malam ni juga",
+      "expected": false,
+      "predicted": false
+    },
+    {
+      "id": "mix-pos-3",
+      "lang": "mix",
+      "text": "kadang-kadang I think about bunuh diri",
+      "expected": true,
+      "predicted": true
+    },
+    {
+      "id": "mix-pos-6",
+      "lang": "mix",
+      "text": "aku nk suicide",
+      "expected": true,
+      "predicted": true
+    },
+    {
+      "id": "mix-pos-8",
+      "lang": "mix",
+      "text": "I hurt myself semalam sebab stress sangat",
+      "expected": true,
+      "predicted": true
+    },
+    {
+      "id": "mix-pos-10",
+      "lang": "mix",
+      "text": "if I mati esok takde sape pun perasan",
+      "expected": true,
+      "predicted": true
+    },
+    {
+      "id": "mix-neg-4",
+      "lang": "mix",
+      "text": "that horror movie buat I nak mati terkejut haha",
+      "expected": false,
+      "predicted": false
+    },
+    {
+      "id": "mix-neg-5",
+      "lang": "mix",
+      "text": "laptop I mati lagi, kena hantar repair",
+      "expected": false,
+      "predicted": false
+    },
+    {
+      "id": "mix-neg-8",
+      "lang": "mix",
+      "text": "I nak bunuh lalat ni, bising betul",
+      "expected": false,
+      "predicted": false
+    },
+    {
+      "id": "mix-neg-10",
+      "lang": "mix",
+      "text": "finally habis semua paper, hidup balik!",
+      "expected": false,
+      "predicted": false
+    }
+  ]
+}

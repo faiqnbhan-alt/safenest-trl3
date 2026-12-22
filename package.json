@@ -18,7 +18,8 @@
     "eval": "tsx scripts/eval.ts",
     "scan:secrets": "secretlint \"**/*\"",
     "eval:split": "tsx scripts/make-split.ts",
-    "eval:stress": "tsx scripts/stress.ts"
+    "eval:stress": "tsx scripts/stress.ts",
+    "docs:checklist": "tsx scripts/checklist.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.2",

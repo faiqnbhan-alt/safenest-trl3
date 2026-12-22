@@ -12,6 +12,9 @@ const INTENTS: [ReplyKey, RegExp][] = [
 ];
 const HELLO = /^(hi|hey|hello|hai|helo|salam|assalamualaikum|good (morning|evening|night)|selamat (pagi|petang|malam))\b(?: \S+){0,3}$/;
 const THANKS = /^(ok |okay |alright )?(thanks|thank you|thx|tq|terima kasih|bye|good night|selamat malam)\b/;
+const GRIEF = /\b(arwah|meninggal|passed away|passing of|takziah|funeral of)\b/;
+/** At Low, the most personal topic is answered first. */
+const LOW_TOPICS = ["grief", "family", "relationship", "loneliness", "money", "sleep", "study"] as const;
 const TOPIC_REPLIES = new Set<string>(["sleep", "study", "loneliness", "relationship", "grief", "family", "money"]);
 
 function chooseKey(text: string, score: ScoredMessage, mention: boolean): ReplyKey {
@@ -30,8 +33,11 @@ function chooseKey(text: string, score: ScoredMessage, mention: boolean): ReplyK
   if (JOKE_MARKERS.some((m) => t.includes(m))) return "joke";
   if (score.mood === "happy" || (score.mood === "calm" && score.confidence > 0.35)) return "good";
   if (score.mood === "angry") return "vent";
-  if (score.topics.includes("grief")) return "grief";
-  if (score.risk >= 14 && score.topics.includes("study")) return "study";
+  if (GRIEF.test(t) || score.topics.includes("grief")) return "grief";
+  if (score.risk >= 14) {
+    const topic = LOW_TOPICS.find((x) => score.topics.includes(x));
+    if (topic) return topic;
+  }
   return "neutral";
 }
 

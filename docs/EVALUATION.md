@@ -5,16 +5,30 @@
 
 ## Headline
 
-Held-out has not been run yet.
+The 100% target was met on held-out data (18/18), **but it was missed badly on the harder unseen sentences: 20/80 (25.0%)**. Treat the target as **not met** for real use.
 
-
+| Measure | Development (tuned on) | Held-out (run once) |
+|---|---|---|
+| Crisis recall | 27/27 (100.0%) | **18/18 (100.0%)** |
+| False alarms | 0/154 (0.0%) | **1/96 (1.0%)** |
+| Daily level accuracy | 123/125 (98.4%) | **77/80 (96.3%)** |
+| Escalation accuracy, trend | 27/27 (100.0%) | **17/18 (94.4%)** |
+| Escalation accuracy, last-day baseline | 25/27 (92.6%) | **16/18 (88.9%)** |
+| Escalation accuracy, any-message baseline | 19/27 (70.4%) | **13/18 (72.2%)** |
 
 ## Does the multi-day trend really help?
 
+Held-out (18 personas):
+
+- Against **the worst message on the last day**: trend right and baseline wrong in 1 of 18 personas, the reverse in 0. The trend did better (exact McNemar p = 1.000, so this could be chance).
+- Against **the worst message on any day**: trend right and baseline wrong in 4 of 18 personas, the reverse in 0. The trend did better (exact McNemar p = 0.125, so this could be chance).
+
 Development (27 personas):
 
-- Against **the worst message on the last day**: trend right and baseline wrong for 2 personas, the reverse for 0. The trend did better (exact McNemar p = 0.500, so this could be chance).
-- Against **the worst message on any day**: trend right and baseline wrong for 8 personas, the reverse for 0. The trend did better (exact McNemar p = 0.008).
+- Against **the worst message on the last day**: trend right and baseline wrong in 2 of 27 personas, the reverse in 0. The trend did better (exact McNemar p = 0.500, so this could be chance).
+- Against **the worst message on any day**: trend right and baseline wrong in 8 of 27 personas, the reverse in 0. The trend did better (exact McNemar p = 0.008).
+
+**Conclusion: not proven.** On held-out, the trend was right for 1 more persona than simply reading the last day, which could easily be chance. What the data does suggest is that a trend avoids over-reacting: never forgetting the worst message escalated 5 held-out personas too far. A fair test needs more personas and independent labels.
 
 The development figures favour the trend, because its rules were tuned there.
 
@@ -33,9 +47,67 @@ The personas and probes mostly use direct wording. To look for gaps, extra sente
 
 **A phrase list does not generalise to indirect or poetic wording.** Four sentences that named a method or place were later removed from sets A and C, because this project does not store methods. This is why 15999 stays on every screen whether or not the detector fires, and why live mode lets the AI add a crisis the rules missed. The live path has not been measured.
 
-## Held-out results
+## Held-out results (run once on 2026-12-22, engine `485323b796eb4cc7`)
 
-Not run yet.
+18 personas (80 days) and 24 single-message probes, 114 messages in total.
+
+| Measure | Result |
+|---|---|
+| Crisis recall (messages) | 18/18 (100.0%), 95% CI 82-100% |
+| False alarms (safe messages flagged) | 1/96 (1.0%), 95% CI 0-6% |
+| Daily level accuracy | 77/80 (96.3%), 95% CI 90-99% |
+| Escalation accuracy, 3-7 day trend | 17/18 (94.4%), 95% CI 74-99% |
+
+### By language
+
+| Language | Crisis recall | False alarms | Daily level | Escalation |
+|---|---|---|---|---|
+| English | 6/6 (100.0%) | 0/29 (0.0%) | 22/23 (95.7%) | 5/5 (100.0%) |
+| Malay | 7/7 (100.0%) | 0/31 (0.0%) | 26/27 (96.3%) | 6/6 (100.0%) |
+| Mixed | 5/5 (100.0%) | 1/36 (2.8%) | 29/30 (96.7%) | 6/7 (85.7%) |
+
+### Confusion matrix: daily level
+
+| Expected \ Predicted | Low | Medium | High |
+|---|---|---|---|
+| **Low** | 51 | 0 | 1 |
+| **Medium** | 1 | 20 | 1 |
+| **High** | 0 | 0 | 6 |
+
+### Confusion matrix: escalation
+
+| Expected \ Predicted | Low | Medium | High | Crisis |
+|---|---|---|---|---|
+| **Low** | 8 | 0 | 0 | 1 |
+| **Medium** | 0 | 4 | 0 | 0 |
+| **High** | 0 | 0 | 1 | 0 |
+| **Crisis** | 0 | 0 | 0 | 4 |
+
+### Trend compared with single messages
+
+| Method | Escalation accuracy | Too low | Too high |
+|---|---|---|---|
+| 3-7 day trend (SafeNest) | 17/18 (94.4%) | 0 | 1 |
+| Worst message on the last day only | 16/18 (88.9%) | 1 | 1 |
+| Worst message on any day | 13/18 (72.2%) | 0 | 5 |
+
+### Every error
+
+**Missed crisis messages:** none
+
+**False alarms (1)**
+
+- `mix-sarcasm-1` "mati aku gelak tengok tiktok tu"
+
+**Wrong daily levels (3)**
+
+- `en-recovery-2 day 2` expected medium, got low (risk 28)
+- `ms-crisis-2 day 4` expected medium, got high (risk 67)
+- `mix-sarcasm-1 day 3` expected low, got high (risk 95)
+
+**Wrong escalations (1)**
+
+- `mix-sarcasm-1` expected low, got crisis
 
 ## Development results
 
