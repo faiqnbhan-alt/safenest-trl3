@@ -11,5 +11,6 @@ Rules that still apply: never read `.env`; never replace `eval/results/held-out-
 - [x] Unit and browser tests, screenshots checked on mobile and desktop
 - [x] Engine frozen, held-out run once, `docs/EVALUATION.md`, counselor checklist
 - [x] README, CI, safety review, fresh clone, `docs/HANDOFF.md`
-- [ ] First real Gemini call (needs a new key, see `docs/NEEDS_FAIQ.md`)
+- [x] First real Gemini calls (29 of 300 used)
+- [ ] Measure live-mode accuracy (optional)
 - [ ] Counselor review

@@ -3,6 +3,7 @@ import { POST as chat } from "@/app/api/chat/route";
 import { DELETE as deleteMe, GET as getMe } from "@/app/api/me/route";
 import { POST as handoff } from "@/app/api/handoff/route";
 import { GET as campus } from "@/app/api/campus/route";
+import { errorKind } from "@/lib/server/http";
 import { getDb, openDb, ownerOf } from "@/lib/server/db";
 import { campusView } from "@/lib/server/campus";
 import { declinedRecently, liveCap, liveCallsUsed, malaysiaDay, saveHandoff, takeLiveCall } from "@/lib/server/store";
@@ -49,6 +50,14 @@ describe("chat API", () => {
 });
 
 describe("privacy", () => {
+  it("logs only a code for a failed live call, never its message", () => {
+    const secret = "saya sedih key=AAAA";
+    expect(errorKind(Object.assign(new Error(secret), { status: 503 }))).toBe("HTTP 503");
+    for (const e of [new Error(secret), new SyntaxError(secret), Object.assign(new Error(secret), { status: secret }), secret, null]) {
+      expect(errorKind(e)).not.toContain("saya");
+    }
+  });
+
   const secret = "my very private sentence about zebra";
   it("never stores message text or the raw token", async () => {
     await say(secret);

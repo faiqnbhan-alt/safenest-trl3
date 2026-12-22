@@ -1,7 +1,7 @@
 # Needs Faiq
 
-- [ ] **Replace the Gemini key.** The first key was pasted into the PowerShell prompt, so it is in the terminal history. Delete it in Google AI Studio, create a new one and put it in `.env`. The exposed key was never used or stored by this project.
-- [ ] **Try live mode.** `.env` had no key, so no real Gemini call was ever made. After adding a new key, run `npm run dev`, accept the notice and send a few made-up messages in each language. Until then, say "live mode is untested" if a judge asks.
+- [x] **Replace the Gemini key.** Done by Faiq on 22 December 2026. The first key had been pasted into the PowerShell prompt. This project never used or stored it.
+- [x] **Try live mode.** Checked on 22 December 2026 with 29 made-up calls (see decision 23). Measuring its accuracy on the personas is still open.
 - [ ] **Counselor review.** Give `docs/COUNSELOR_CHECKLIST.md` to a counselor. Phrases, thresholds, labels and replies are all team guesses.
 - [ ] **Check the provider's terms before any real student uses it.** Google's terms restrict clinical use and apps for under-18s.
 - [ ] **Is the repo meant to be public now?** You approved public. Other teams can read the idea, code and results. Change it under GitHub Settings if you want.

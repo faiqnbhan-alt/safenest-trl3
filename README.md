@@ -40,7 +40,7 @@ Open <http://localhost:3000/demo> and press **Play Khyra's week**. It takes abou
 
 **Mock mode is the default.** Scoring and replies come from rules inside the app. Everything in the demo works offline.
 
-**Live mode** uses Google Gemini for scoring and replies. Copy `.env.example` to `.env`, put your key after `GEMINI_API_KEY=` and restart. The key stays on the server. `LIVE_CALL_CAP` limits the number of calls (300 by default), after which the app returns to rules. **Live mode has been tested only with simulated AI responses, never with the real service.**
+**Live mode** uses Google Gemini for scoring and replies. Copy `.env.example` to `.env`, put your key after `GEMINI_API_KEY=` and restart. The key stays on the server. `LIVE_CALL_CAP` limits the number of calls (300 by default), after which the app returns to rules. **Live mode has had only a short check:** 29 calls with made-up messages, of which 26 were answered and 3 failed and fell back to rules. Replies took 1-10 seconds. Its accuracy has not been measured.
 
 Use live mode with made-up messages only. On Gemini's free tier, Google may use the content to improve its products and people may review it. Before any real student pilot, the team must check the provider's terms or choose another provider. See [Limitations](#limitations).
 
@@ -113,7 +113,7 @@ One AI assistant wrote the personas, the labels and the engine, so expect worse 
 - No real student, counselor or clinical data has been used, and no counselor has reviewed the phrases, thresholds, labels or replies.
 - Indirect crisis wording is often missed (see above).
 - Rules cover English, Malay and Manglish only.
-- Live mode has not been run against the real Gemini service. Google's terms limit clinical use and use by under-18s, so a real pilot needs a terms review or another provider.
+- Live mode has had only a 29-call check, so its accuracy is unknown. Google's terms limit clinical use and use by under-18s, so a real pilot needs a terms review or another provider.
 - Storage is a local SQLite file with no rate limits or encryption at rest. It is meant for one laptop, not public hosting.
 
 ## Documents

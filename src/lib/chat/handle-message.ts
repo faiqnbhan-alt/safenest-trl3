@@ -68,7 +68,7 @@ export async function handleMessage(
 
   let raw: unknown;
   try {
-    raw = await withTimeout(deps.ai, { text, history }, deps.timeoutMs ?? 12_000);
+    raw = await withTimeout(deps.ai, { text, history }, deps.timeoutMs ?? 15_000);
   } catch (e) {
     return byRules(e === TIMEOUT ? "timeout" : "error");
   }

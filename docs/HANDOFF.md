@@ -19,13 +19,13 @@ Open <http://localhost:3000/demo> and press **Play Khyra's week**. It takes abou
 - Daily levels, 3-7 day trend, and the Low, Medium, High and Crisis responses
 - Hand-off: consent, anonymous summary, simulated code, and declining
 - Student week, campus view with the 30+ rule, Khyra demo, reset and data deletion
-- 274 unit tests and 54 browser tests (desktop and mobile), run on this laptop and in GitHub Actions
+- 275 unit tests and 54 browser tests (desktop and mobile), run on this laptop and in GitHub Actions
 - A fresh clone, following the README, installs, builds, passes the unit tests and plays the demo
 
 ## What does not work, or was not tested
 
 - **Indirect crisis wording is often missed.** On first contact with new indirect sentences, the detector found only 20 of 80.
-- **Live mode has never called the real Gemini service**, because `.env` had no key. Only simulated AI failures and replies were tested.
+- **Live mode has had only a short check with real Gemini.** 26 of 29 calls were answered; 3 failed and fell back to rules. Replies took 1-10 seconds. Its accuracy has not been measured.
 - **Voice was tested only with a fake microphone.** Try it in Chrome with a real one before relying on it.
 - The multi-day trend was **not** shown to be better than reading the last day alone.
 
@@ -50,7 +50,7 @@ Crisis found in new indirect sentences: 14/40 (set B) and 6/40 (set C) on first 
 
 ## Decisions and open items
 
-All decisions are in [DECISIONS.md](DECISIONS.md). Items for you are in [NEEDS_FAIQ.md](NEEDS_FAIQ.md). The urgent one is to delete the exposed Gemini key.
+All decisions are in [DECISIONS.md](DECISIONS.md). Items for you are in [NEEDS_FAIQ.md](NEEDS_FAIQ.md).
 
 ## Needs a counselor's review
 

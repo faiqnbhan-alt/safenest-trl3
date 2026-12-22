@@ -4,7 +4,7 @@ import { escalationFor, type Trend } from "@/lib/risk/trend";
 import type { Escalation } from "@/lib/risk/schema";
 import { getDb } from "@/lib/server/db";
 import { geminiCall, liveConfigured } from "@/lib/server/gemini";
-import { badToken, json, logProblem, ownerFrom } from "@/lib/server/http";
+import { badToken, errorKind, json, logProblem, ownerFrom } from "@/lib/server/http";
 import { declinedRecently, loadTrend, malaysiaDay, saveScore, takeLiveCall } from "@/lib/server/store";
 import { supportFor } from "@/lib/support";
 
@@ -28,7 +28,12 @@ export async function POST(req: Request) {
     ai: wantsLive
       ? async (x) => {
           if (!takeLiveCall(getDb())) throw new Error("cap");
-          return geminiCall()(x);
+          try {
+            return await geminiCall()(x);
+          } catch (e) {
+            logProblem("live call", errorKind(e));
+            throw e;
+          }
         }
       : undefined,
   });

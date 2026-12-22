@@ -26,3 +26,5 @@ Choices made while building without supervision. Newest last.
 | 20 | After the held-out run, only the choice of prepared reply was changed (grief and family at Low) | Found while making the counselor checklist. It does not affect any score, and `npm run eval` confirms identical predictions |
 | 21 | The server waits up to 2 seconds for a busy database, and the chat says when a message couldn't be counted | One browser test failed once in a full run. The cause was a real bug: a busy file silently lost the score. A test now reproduces it |
 | 22 | `npm start` and `npm run dev` listen on this laptop only | The prototype has no rate limits, so it should not be open to the local network |
+| 23 | First live check: 29 Gemini calls with made-up messages. 26 answered, 3 failed early on for an unrecorded reason and fell back to rules | The log now records a safe error code. In every try, Gemini flagged two indirect crisis messages that the rules miss. Two sentences are an example, not a measurement |
+| 24 | Live timeout raised from 12 to 15 seconds. Thinking level kept at "low" | Replies took up to 10 seconds. "Minimal" was not clearly faster in 6 paired calls |
