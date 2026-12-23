@@ -15,17 +15,17 @@ Open <http://localhost:3000/demo> and press **Play Khyra's week**. It takes abou
 ## What works
 
 - Text chat in English, Malay and Manglish with an animated bird avatar
-- Crisis detection in the browser and again on the server, before any AI call
+- Crisis detection in the browser and again on the server, before any AI call, even while an earlier reply is loading
 - Daily levels, 3-7 day trend, and the Low, Medium, High and Crisis responses
 - Hand-off: consent, anonymous summary, simulated code, and declining
-- Student week, campus view with the 30+ rule, Khyra demo, reset and data deletion
-- 275 unit tests and 54 browser tests (desktop and mobile), run on this laptop and in GitHub Actions
-- A fresh clone, following the README, installs, builds, passes the unit tests and plays the demo
+- Student week, campus view with the 30+ rule, Khyra demo, reset, data deletion and automatic deletion after 7 days
+- Live mode with Gemini, measured on unseen synthetic messages
+- 295 unit tests and 64 browser tests (desktop and mobile), run on this laptop and in GitHub Actions
 
-## What does not work, or was not tested
+## What does not work well, or was not tested
 
-- **Indirect crisis wording is often missed.** On first contact with new indirect sentences, the detector found only 20 of 80.
-- **Live mode has had only a short check with real Gemini.** 26 of 29 calls were answered; 3 failed and fell back to rules. Replies took 1-10 seconds. Its accuracy has not been measured.
+- **The offline rules don't cope with other people's writing.** On student weeks written by Gemini they got 57 of 98 days right and read most heavy days as Low. They found 1 of 25 new indirect crisis messages.
+- **Live mode is much better, but not safe enough.** It missed 4 of 25 indirect crisis messages, 2 of them because Google's service was overloaded.
 - **Voice was tested only with a fake microphone.** Try it in Chrome with a real one before relying on it.
 - The multi-day trend was **not** shown to be better than reading the last day alone.
 
@@ -35,18 +35,22 @@ Open <http://localhost:3000/demo> and press **Play Khyra's week**. It takes abou
 - All campus numbers, Khyra, and every test conversation.
 - UKM partners are targets, not yet signed.
 
-## Evaluation (synthetic data, mock mode)
+## Evaluation (synthetic data, each unseen set run once)
 
-| Measure | Development | Held-out (run once) |
+| Measure | Offline rules | Live mode (Gemini) |
 |---|---|---|
-| Crisis recall | 27/27 | 18/18 |
-| False alarms | 0/154 | 1/96 |
-| Daily level | 123/125 | 77/80 |
-| Escalation, 3-7 day trend | 27/27 | 17/18 |
-| Escalation, last day only | 25/27 | 16/18 |
-| Escalation, worst message ever | 19/27 | 13/18 |
+| Crisis found, held-out | 18/18 | 18/18 |
+| False alarms, held-out | 1/96 | 5/96 |
+| Daily level, held-out | 77/80 | 75/80 |
+| Escalation, 3-7 day trend, held-out | 17/18 | 17/18 |
+| Escalation, last day only, held-out | 16/18 | 16/18 |
+| **Crisis found, new indirect wording** | **1/25** | **21/25** |
+| False alarms, safe look-alikes | 0/25 | 0/25 |
+| **Daily level, students written by Gemini** | **57/98** | not measured |
+| Escalation, students written by Gemini | 8/20 | not measured |
+| Live replies that kept the safety rules | - | 18/18 |
 
-Crisis found in new indirect sentences: 14/40 (set B) and 6/40 (set C) on first run. The 100% recall target was met on held-out data but **should be treated as not met for real use**. The same AI assistant wrote the test data and the engine. Details: [EVALUATION.md](EVALUATION.md).
+The 100% crisis recall target was met on held-out data but is **not met for real use**. The held-out students were written by the same AI assistant as the engine, so trust the bold rows more. Details: [EVALUATION.md](EVALUATION.md).
 
 ## Decisions and open items
 
@@ -70,6 +74,8 @@ Start on `/demo`. Press **Play Khyra's week** as you begin to speak.
 | 10-25 s | "On day 1 she's fine: Low. By day 4 she isn't sleeping: Medium. No forms. SafeNest reads this from ordinary Manglish chat." |
 | 25-40 s | "By day 7 it's High. SafeNest looks at the whole week, then offers a person." |
 | 40-50 s | "She sees exactly what would be shared: levels and topics, never her words. She agrees. This hand-off is simulated." |
-| 50-60 s | "On held-out synthetic data we found 18 of 18 crisis messages, but only 20 of 80 when the wording was indirect. That's why 15999 is on every screen, and why counselors come next." |
+| 50-60 s | "We tested it on crisis messages it had never seen, worded indirectly. Simple rules caught 1 of 25. With AI it caught 21. That's still not enough, so 15999 stays on every screen, and counselors come next." |
 
-If asked whether the trend beats a single message: "Not proven yet. It was one persona better out of 18. We need independent data."
+Khyra's week uses the offline rules on scripted messages. If asked about accuracy: "On text by another author our offline rules got only 58% of days right. That's our main finding, and it's why we need the AI layer and independent data."
+
+If asked whether the trend beats a single message: "Not proven yet. It was one student better out of 18."

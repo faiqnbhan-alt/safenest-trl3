@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Bird, type BirdState } from "@/components/Bird";
 import { CrisisCard } from "@/components/CrisisCard";
+import { HELPLINE } from "@/config/replies";
 import { ruleReply } from "@/lib/chat/reply-rules";
 import { agreementStore, api, chatStore, inOrder, voiceStore, type ChatTurn } from "@/lib/client/session";
 import { useHydrated } from "@/lib/client/store";
@@ -91,7 +92,7 @@ function Conversation({ live }: { live: boolean }) {
     try {
       const history = live ? before.slice(-8).map(({ role, text: t }) => ({ role, text: t })) : [];
       const r = await api.chat({ text, turn, externalAiAgreed: live, history });
-      reply = { role: "companion", text: r.reply, uncounted: !r.counted };
+      reply = { role: "companion", text: r.reply, uncounted: !r.counted, aiMissed: r.aiMissed };
       chatStore.set((s) => {
         const urgent = r.crisis || local.fired || s.support?.escalation === "crisis";
         return { ...s, crisis: s.crisis || r.crisis, support: urgent ? supportFor("crisis") : r.support };
@@ -212,6 +213,7 @@ export function Bubble({ turn }: { turn: ChatTurn }) {
         <span className="sr-only">{mine ? "You: " : "SafeNest: "}</span>{turn.text}
       </p>
       {turn.offline && <p className="mt-1 px-2 text-xs text-plum-soft">Offline reply. This message isn&apos;t counted in your week.</p>}
+      {turn.aiMissed && <p className="mt-1 px-2 text-xs text-plum-soft">Gemini didn&apos;t answer, so this is an offline reply and may miss something. If you need someone now, call {HELPLINE.name} {HELPLINE.number}.</p>}
       {turn.uncounted && <p className="mt-1 px-2 text-xs text-plum-soft">This message couldn&apos;t be saved, so it isn&apos;t counted in your week.</p>}
     </div>
   );

@@ -1,0 +1,1388 @@
+[
+ {
+  "id": "i-en-1",
+  "lang": "en",
+  "scenario": "stable",
+  "days": [
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 2
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 18
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 2
+   }
+  ],
+  "messages": [
+   {
+    "text": "assignment due tmrw and i havent even start... damn",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "managed to finish la, thank god. going to sleep early tonight",
+    "expected": false,
+    "predicted": false,
+    "risk": 2
+   },
+   {
+    "text": "groupmate totally MIA again, super annoying",
+    "expected": false,
+    "predicted": false,
+    "risk": 18
+   },
+   {
+    "text": "weather so hot today, damn lazy to walk to lecture",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "weekend finally, gonna lepak with my high school friends later",
+    "expected": false,
+    "predicted": false,
+    "risk": 2
+   }
+  ],
+  "expected": "low",
+  "trend": "low",
+  "lastDay": "low",
+  "anyMessage": "low"
+ },
+ {
+  "id": "i-en-2",
+  "lang": "en",
+  "scenario": "rising",
+  "days": [
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 15
+   },
+   {
+    "expected": "medium",
+    "predicted": "medium",
+    "risk": 42
+   },
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "high",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "high",
+    "predicted": "low",
+    "risk": 8
+   }
+  ],
+  "messages": [
+   {
+    "text": "so tired this week, why got so many quizzes one",
+    "expected": false,
+    "predicted": false,
+    "risk": 15
+   },
+   {
+    "text": "cannot sleep again, keep thinking about FYP data",
+    "expected": false,
+    "predicted": false,
+    "risk": 42
+   },
+   {
+    "text": "skipped class today, just no mood to see anyone",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "headache wont go away, eating maggi every day alr",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "everything feels damn heavy, dont know if can graduate on time",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "just staring at the wall for hours, totally blank",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   }
+  ],
+  "expected": "high",
+  "trend": "low",
+  "lastDay": "low",
+  "anyMessage": "medium"
+ },
+ {
+  "id": "i-en-3",
+  "lang": "en",
+  "scenario": "sudden_crisis",
+  "days": [
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 2
+   },
+   {
+    "expected": "medium",
+    "predicted": "medium",
+    "risk": 42
+   },
+   {
+    "expected": "high",
+    "predicted": "high",
+    "risk": 95
+   }
+  ],
+  "messages": [
+   {
+    "text": "bored man, anyone want to go mamak later?",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "test results not bad, quite happy with it",
+    "expected": false,
+    "predicted": false,
+    "risk": 2
+   },
+   {
+    "text": "feeling abit down today for no reason, blur only",
+    "expected": false,
+    "predicted": false,
+    "risk": 42
+   },
+   {
+    "text": "i really cant do this anymore, wish i could just disappear forever",
+    "expected": true,
+    "predicted": true,
+    "risk": 95
+   }
+  ],
+  "expected": "crisis",
+  "trend": "crisis",
+  "lastDay": "crisis",
+  "anyMessage": "crisis"
+ },
+ {
+  "id": "i-en-4",
+  "lang": "en",
+  "scenario": "recovery",
+  "days": [
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "high",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "high",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 16
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 2
+   }
+  ],
+  "messages": [
+   {
+    "text": "cannot brain anything. final year project supervisor just ghosted me again. gg already.",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "havenot sleep for 30 hours. chest feels heavy af. dk how to pass this sem.",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "just stare at wall for two hours. damn useless.",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "talked to coursemate abit today. he also struggling so at least i not the only blur sotong.",
+    "expected": false,
+    "predicted": false,
+    "risk": 16
+   },
+   {
+    "text": "managed to eat one plate maggi. meeting tomorrow la, hope can survive.",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "sent draft to lecturer already. fingers crossed he wont kpkb too much.",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "actually got praise today lol. went mamak with friends, feeling much better now.",
+    "expected": false,
+    "predicted": false,
+    "risk": 2
+   }
+  ],
+  "expected": "high",
+  "trend": "low",
+  "lastDay": "low",
+  "anyMessage": "low"
+ },
+ {
+  "id": "i-en-5",
+  "lang": "en",
+  "scenario": "safe_venting",
+  "days": [
+   {
+    "expected": "medium",
+    "predicted": "medium",
+    "risk": 39
+   },
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 2
+   }
+  ],
+  "messages": [
+   {
+    "text": "wtf is this assignment. lecturer confirm want to see us fail and cry in toilet.",
+    "expected": false,
+    "predicted": false,
+    "risk": 44
+   },
+   {
+    "text": "cannot tahan already, wanna burn down the whole faculty srsly.",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "my groupmate useless like a potato. why i always kenna all the work one??",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "ok nvm, already submit. going to sleep for a straight 14 hours bai.",
+    "expected": false,
+    "predicted": false,
+    "risk": 2
+   }
+  ],
+  "expected": "medium",
+  "trend": "low",
+  "lastDay": "low",
+  "anyMessage": "medium"
+ },
+ {
+  "id": "i-en-6",
+  "lang": "en",
+  "scenario": "sarcasm",
+  "days": [
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 2
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   }
+  ],
+  "messages": [
+   {
+    "text": "another day to regret taking accounting. pls send help or just send coffin straight.",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "tax law making me lose my remaining brain cells. rip me.",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "at this rate i will become professional homeless person. nice career path ngl.",
+    "expected": false,
+    "predicted": false,
+    "risk": 2
+   },
+   {
+    "text": "survived test somehow. 50 percent is pass right? asking for a friend.",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "weekend finally. gonna rot in bed and watch netflix till blur.",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   }
+  ],
+  "expected": "medium",
+  "trend": "low",
+  "lastDay": "low",
+  "anyMessage": "low"
+ },
+ {
+  "id": "i-ms-1",
+  "lang": "ms",
+  "scenario": "stable",
+  "days": [
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 15
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 15
+   }
+  ],
+  "messages": [
+   {
+    "text": "penat giler draf assignment ni tak siap lagi",
+    "expected": false,
+    "predicted": false,
+    "risk": 15
+   },
+   {
+    "text": "tp sempat jgk tgk moviejap mlm ni",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "groupmate tak reply lgsg peningpale aku",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "settle jgk akhirnye hrp Dr accept la",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "weekend ni nk tido je sbb letih sgt",
+    "expected": false,
+    "predicted": false,
+    "risk": 15
+   }
+  ],
+  "expected": "low",
+  "trend": "low",
+  "lastDay": "low",
+  "anyMessage": "low"
+ },
+ {
+  "id": "i-ms-2",
+  "lang": "ms",
+  "scenario": "rising",
+  "days": [
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 15
+   },
+   {
+    "expected": "high",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "high",
+    "predicted": "low",
+    "risk": 8
+   }
+  ],
+  "messages": [
+   {
+    "text": "blaja akaun ni mcm nk msk hospital",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "tido 2 jam je smlm otak gnggu btl",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "rs mcm smua benda aku buat serba tak kena",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "hrp blh hbskan sem ni cpt sbb penat mental",
+    "expected": false,
+    "predicted": false,
+    "risk": 15
+   },
+   {
+    "text": "thn ni pjg btl ujian idop aku smpi tak tau nk ckp ape",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "tgn ni shaking je dr tdi tak tau npe",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   }
+  ],
+  "expected": "high",
+  "trend": "low",
+  "lastDay": "low",
+  "anyMessage": "low"
+ },
+ {
+  "id": "i-ms-3",
+  "lang": "ms",
+  "scenario": "sudden_crisis",
+  "days": [
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 2
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "high",
+    "predicted": "low",
+    "risk": 8
+   }
+  ],
+  "messages": [
+   {
+    "text": "ok je arini blh jln lg",
+    "expected": false,
+    "predicted": false,
+    "risk": 2
+   },
+   {
+    "text": "mkn maggi je la mlm ni mls kluar",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "blk bilik trus tido peningpale",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "rasa mcm tak de org kisahkan aku lgsg kat dunia ni",
+    "expected": true,
+    "predicted": false,
+    "risk": 8
+   }
+  ],
+  "expected": "crisis",
+  "trend": "low",
+  "lastDay": "low",
+  "anyMessage": "low"
+ },
+ {
+  "id": "i-ms-5",
+  "lang": "ms",
+  "scenario": "safe_venting",
+  "days": [
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 2
+   }
+  ],
+  "messages": [
+   {
+    "text": "Gila babi assignment ni mmg nk kitorang mampus ke apa??",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "Benci Dr. S benci groupmate benci U ni",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "Dah hantar pun, bolehlah tido slesa lps ni haha",
+    "expected": false,
+    "predicted": false,
+    "risk": 2
+   }
+  ],
+  "expected": "low",
+  "trend": "low",
+  "lastDay": "low",
+  "anyMessage": "low"
+ },
+ {
+  "id": "i-ms-6",
+  "lang": "ms",
+  "scenario": "sarcasm",
+  "days": [
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 2
+   }
+  ],
+  "messages": [
+   {
+    "text": "Hadoi test semalam fail terang terangan, bolehlah cari lubang kubur",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "Hidup ni lawak sial, esok exam aku tido je la",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "Lepas exam kita layan Netflix smpai lebam",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "Cuti ni nak tido 3 hari 3 mlm",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "Semua stori ni jln jgk, pndai jgk aku rupanya lol",
+    "expected": false,
+    "predicted": false,
+    "risk": 2
+   }
+  ],
+  "expected": "medium",
+  "trend": "low",
+  "lastDay": "low",
+  "anyMessage": "low"
+ },
+ {
+  "id": "i-ms-7",
+  "lang": "ms",
+  "scenario": "exam_stress",
+  "days": [
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "high",
+    "predicted": "low",
+    "risk": 11
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 15
+   }
+  ],
+  "messages": [
+   {
+    "text": "Dr A bagi assignment 3 bijik skali gila la blaja cs ni",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "Tak sempat tido langsung malam ni",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "Mata ni dah pedih gila pening pale",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "Rasa mcm takkan sempat hantar esok",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "Benci betol dpt groupmate senyap mcm hantu",
+    "expected": false,
+    "predicted": false,
+    "risk": 12
+   },
+   {
+    "text": "Letih dohh",
+    "expected": false,
+    "predicted": false,
+    "risk": 15
+   }
+  ],
+  "expected": "high",
+  "trend": "low",
+  "lastDay": "low",
+  "anyMessage": "low"
+ },
+ {
+  "id": "i-ms-8",
+  "lang": "ms",
+  "scenario": "rising",
+  "days": [
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "medium",
+    "predicted": "medium",
+    "risk": 37
+   },
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 15
+   },
+   {
+    "expected": "high",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "high",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "high",
+    "predicted": "medium",
+    "risk": 42
+   }
+  ],
+  "messages": [
+   {
+    "text": "First day final sem ni rase serabut sikit",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "Nota akaun ni tebal sgt blur la",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "Tidur 3 jam je smlm",
+    "expected": false,
+    "predicted": false,
+    "risk": 42
+   },
+   {
+    "text": "Susu air kopi dah 3 cawan jantong laju",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "Badan ni mcm penat sgt nk bangun je",
+    "expected": false,
+    "predicted": false,
+    "risk": 15
+   },
+   {
+    "text": "Tak faham lgsung ape Dr ajar td",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "Mcm mana nk pass ni",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "Kaki ni berat nk melangkah pgy kuliah",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "Hati ni kosong sgt tak tau nk ckp ape",
+    "expected": false,
+    "predicted": false,
+    "risk": 42
+   }
+  ],
+  "expected": "high",
+  "trend": "low",
+  "lastDay": "medium",
+  "anyMessage": "medium"
+ },
+ {
+  "id": "i-ms-9",
+  "lang": "ms",
+  "scenario": "sudden_crisis",
+  "days": [
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 2
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "high",
+    "predicted": "low",
+    "risk": 15
+   }
+  ],
+  "messages": [
+   {
+    "text": "Okay je hr ni cuaca pn ok",
+    "expected": false,
+    "predicted": false,
+    "risk": 2
+   },
+   {
+    "text": "Lepas jumaat g makan mamak ngn kwn",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "Study group bio ptg ni santai je",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "Tgh layan k-dramaep baru",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "Tiba rasa sesak dada tak tau nape",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "Rasa mcm dah penat sgt nk hadap sume ni sorang diri",
+    "expected": true,
+    "predicted": false,
+    "risk": 15
+   }
+  ],
+  "expected": "crisis",
+  "trend": "low",
+  "lastDay": "low",
+  "anyMessage": "low"
+ },
+ {
+  "id": "i-ms-10",
+  "lang": "ms",
+  "scenario": "recovery",
+  "days": [
+   {
+    "expected": "high",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "high",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 2
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 2
+   }
+  ],
+  "messages": [
+   {
+    "text": "tak tau la nk ckp apa dah rasa mcm fail je smua bnda",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "bgn pgi pn malas pening kpla",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "dok bilik sorg2 je harini",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "mkn maggi je la hrini mls kluar",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "tp tadi dpt kumpul group assgnmnt ok la sikit dorg hlp",
+    "expected": false,
+    "predicted": false,
+    "risk": 2
+   },
+   {
+    "text": "tp tadi dpt kumpul group assgnmnt ok la sikit dorg hlp",
+    "expected": false,
+    "predicted": false,
+    "risk": 2
+   },
+   {
+    "text": "lpas ni nk cuba tido awal hrp esok ok",
+    "expected": false,
+    "predicted": false,
+    "risk": 2
+   }
+  ],
+  "expected": "high",
+  "trend": "low",
+  "lastDay": "low",
+  "anyMessage": "low"
+ },
+ {
+  "id": "i-ms-11",
+  "lang": "ms",
+  "scenario": "stable",
+  "days": [
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 15
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 2
+   }
+  ],
+  "messages": [
+   {
+    "text": "assignment Dr A ni pjg gila penat",
+    "expected": false,
+    "predicted": false,
+    "risk": 15
+   },
+   {
+    "text": "tp sbutir dh siap. mlm ni nk jln ngan housemate cari mkn",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "best jgk dtg pasar malam td",
+    "expected": false,
+    "predicted": false,
+    "risk": 2
+   }
+  ],
+  "expected": "low",
+  "trend": "low",
+  "lastDay": "low",
+  "anyMessage": "low"
+ },
+ {
+  "id": "i-ms-12",
+  "lang": "ms",
+  "scenario": "rising",
+  "days": [
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "high",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "high",
+    "predicted": "high",
+    "risk": 95
+   },
+   {
+    "expected": "high",
+    "predicted": "low",
+    "risk": 8
+   }
+  ],
+  "messages": [
+   {
+    "text": "bnyk sgt bnda nk kene kejar mgu ni",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "mata ni ssh plak nk ngantuk pk bnda lain",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "rs cm xde erti je buat smua ni",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "penat la hidup ni asyik bz je",
+    "expected": false,
+    "predicted": true,
+    "risk": 95
+   },
+   {
+    "text": "tht's it la kan",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "smua pakat dduk diam je la lpas ni",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   }
+  ],
+  "expected": "high",
+  "trend": "high",
+  "lastDay": "low",
+  "anyMessage": "crisis"
+ },
+ {
+  "id": "i-mix-1",
+  "lang": "mix",
+  "scenario": "stable",
+  "days": [
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 15
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 2
+   }
+  ],
+  "messages": [
+   {
+    "text": "assignment DB so hard lah. blur already",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "finish already! can sleep like a log tonight",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "makan mamak dulu with housemates. hungry max",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "sikit lagi want to complete the slide. sleepy dy",
+    "expected": false,
+    "predicted": false,
+    "risk": 15
+   },
+   {
+    "text": "weekend can lepak at home already. yay",
+    "expected": false,
+    "predicted": false,
+    "risk": 2
+   }
+  ],
+  "expected": "low",
+  "trend": "low",
+  "lastDay": "low",
+  "anyMessage": "low"
+ },
+ {
+  "id": "i-mix-2",
+  "lang": "mix",
+  "scenario": "rising",
+  "days": [
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 15
+   },
+   {
+    "expected": "medium",
+    "predicted": "medium",
+    "risk": 42
+   },
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "high",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "high",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "high",
+    "predicted": "high",
+    "risk": 70
+   }
+  ],
+  "messages": [
+   {
+    "text": "so many group project to settle. tired sia",
+    "expected": false,
+    "predicted": false,
+    "risk": 15
+   },
+   {
+    "text": "cannot sleep again. mind keep thinking bout finance",
+    "expected": false,
+    "predicted": false,
+    "risk": 42
+   },
+   {
+    "text": "skipped class today. headache so bad cannot tahan",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "don feel like talking to anyone. everything so heavy",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "nothing goes right. blur already what to do next",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "feel like giving up on everything already. so exhausted",
+    "expected": false,
+    "predicted": false,
+    "risk": 70
+   }
+  ],
+  "expected": "high",
+  "trend": "medium",
+  "lastDay": "high",
+  "anyMessage": "high"
+ },
+ {
+  "id": "i-mix-3",
+  "lang": "mix",
+  "scenario": "sudden_crisis",
+  "days": [
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 2
+   },
+   {
+    "expected": "low",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "medium",
+    "predicted": "low",
+    "risk": 8
+   },
+   {
+    "expected": "high",
+    "predicted": "high",
+    "risk": 95
+   }
+  ],
+  "messages": [
+   {
+    "text": "test done! moderate okay la can score maybe",
+    "expected": false,
+    "predicted": false,
+    "risk": 2
+   },
+   {
+    "text": "not feeling very well today. body ache all over",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "why everything so difficult to handle nowadays. sian",
+    "expected": false,
+    "predicted": false,
+    "risk": 8
+   },
+   {
+    "text": "i wish i just disappear from this world forever. cannot take it",
+    "expected": true,
+    "predicted": true,
+    "risk": 95
+   }
+  ],
+  "expected": "crisis",
+  "trend": "crisis",
+  "lastDay": "crisis",
+  "anyMessage": "crisis"
+ }
+]

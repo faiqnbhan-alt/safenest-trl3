@@ -176,6 +176,16 @@ test("messages waiting their turn are not sent after a delete", async ({ page })
   expect(rowsFor(owner)).toBe(0);
 });
 
+test("says so and repeats 15999 when Gemini did not answer", async ({ page }) => {
+  await page.route("**/api/chat", async (r) => {
+    const response = await r.fetch();
+    await r.fulfill({ response, json: { ...(await response.json()), aiMissed: true } });
+  });
+  await startChat(page);
+  await say(page, "just a normal message");
+  await expect(page.getByText("Gemini didn't answer")).toContainText("call Talian Kasih 15999");
+});
+
 test("deleting while a reply is on its way leaves no late score behind", async ({ page }) => {
   const { owner } = await seedWeek(page, [20, 45, 50]);
   await startChat(page);

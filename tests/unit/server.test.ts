@@ -49,6 +49,18 @@ describe("chat API", () => {
   });
 });
 
+describe("when Gemini gives no answer", () => {
+  it("says so, so that a missed check is never silent", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    expect(await say("long day today")).toMatchObject({ aiMissed: false }); // mock mode never asked
+    vi.stubEnv("GEMINI_API_KEY", "not-a-real-key");
+    vi.stubEnv("LIVE_CALL_CAP", "0");
+    const live = async (text: string) => (await chat(req("POST", { text, externalAiAgreed: true }))).json();
+    expect(await live("long day today")).toMatchObject({ aiMissed: true, crisis: false });
+    expect(await live("I want to die")).toMatchObject({ aiMissed: false, crisis: true });
+  });
+});
+
 describe("privacy", () => {
   it("removes scores that are too old to affect a trend", async () => {
     const db = getDb();

@@ -47,6 +47,8 @@ export async function POST(req: Request) {
     crisis: handled.score.crisis,
     /** False when the score could not be saved, so the screen can say so. */
     counted: trend !== null,
+    /** True when Gemini was asked but gave no usable answer, so only the rules checked this message. */
+    aiMissed: handled.fallback !== undefined && handled.fallback !== "blocked_reply",
     trend: trend && { level: trend.level, early: trend.early },
     support: supportFor(escalation, { topics: handled.score.topics, declinedRecently: declined }),
   });

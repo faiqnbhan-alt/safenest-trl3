@@ -9,7 +9,7 @@ export interface IndependentStudent {
   /** Why this student is left out of the results. Decided before the rules were run. */
   excluded?: string;
 }
-export interface IndependentSet { author: string; date: string; notes: string[]; students: IndependentStudent[] }
+export interface IndependentSet { author: string; date: string; notes: string[]; edits?: string; students: IndependentStudent[] }
 export const readIndependent = () => (existsSync(INDEPENDENT_FILE) ? (JSON.parse(readFileSync(INDEPENDENT_FILE, "utf8")) as IndependentSet) : null);
 
 /** Finds labels that contradict the guide's own fixed rules about crisis messages. */

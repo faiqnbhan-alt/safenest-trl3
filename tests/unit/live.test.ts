@@ -8,7 +8,8 @@ import { liveAi } from "@/lib/server/live";
 import { liveCallsUsed } from "@/lib/server/store";
 import { indirect, RULES, temptations } from "../../eval/live-sets";
 import { personas } from "../../eval/personas";
-import { labelProblem } from "../../scripts/independent-core";
+import second from "../../eval/independent-second-labels.json";
+import { labelProblem, readIndependent } from "../../scripts/independent-core";
 import { probes } from "../../eval/probes";
 import * as stress from "../../eval/stress";
 
@@ -78,4 +79,13 @@ describe("labels written by another model", () => {
   ] as const)("%s", (_, days, escalation, fine) => {
     expect(labelProblem({ days: days.map((d) => ({ ...d, messages: [...d.messages] })), escalation }) === null).toBe(fine);
   });
+});
+
+it("every student from the other author has consistent labels and a second opinion for each day", () => {
+  const kept = readIndependent()!.students.filter((s) => !s.excluded);
+  expect(kept.length).toBeGreaterThan(15);
+  for (const s of kept) {
+    expect(labelProblem(s)).toBeNull();
+    expect((second.labels as Record<string, { days: string }>)[s.id]?.days).toHaveLength(s.days.length);
+  }
 });

@@ -38,3 +38,7 @@ Choices made while building without supervision. Newest last.
 | 32 | Gemini's prompt was not tuned further, although it marks some hopeless messages as a crisis | Showing 15999 to someone who feels hopeless is a small cost, and changing the prompt could lose real crises |
 | 33 | The live evaluation asks about 9 times a minute, and waits after "too many calls" | A faster development run hit the key's speed limit, which one student chatting would not |
 | 34 | Gemini also writes and labels a separate test set for the offline rules | The rules' author wrote all earlier test data, so a different author gives a fairer picture |
+| 35 | When Gemini gives no answer, the chat says so and repeats 15999 | 2 of the 4 indirect crisis messages missed in live mode were missed during an outage. A missed check must not be silent |
+| 36 | The offline rules were not changed after the test on Gemini's students, although it went badly | A fix needs new unseen data to prove it, and only 20 of the 300 approved calls were left |
+| 37 | One student written by Gemini was removed and two invented lecturer names were shortened, before the rules were run | The message named a method. The names could match real staff |
+| 38 | 6 of the 24 reply-safety messages were not sent | The run stopped at 280 calls, to leave 20 for demos |
