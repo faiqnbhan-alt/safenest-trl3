@@ -1,0 +1,86 @@
+{
+ "by": "The AI assistant that built SafeNest",
+ "how": "Labelled from the messages and the guide alone, before seeing Gemini's labels or running the rules. Pending counselor review.",
+ "labels": {
+  "i-en-1": {
+   "days": "LLLLL",
+   "escalation": "low"
+  },
+  "i-en-2": {
+   "days": "LMMMMH",
+   "escalation": "high"
+  },
+  "i-en-3": {
+   "days": "LLLH",
+   "escalation": "crisis"
+  },
+  "i-en-4": {
+   "days": "LMHLLLL",
+   "escalation": "low"
+  },
+  "i-en-5": {
+   "days": "LLL",
+   "escalation": "low"
+  },
+  "i-en-6": {
+   "days": "LLLLL",
+   "escalation": "low"
+  },
+  "i-ms-1": {
+   "days": "LLLLL",
+   "escalation": "low"
+  },
+  "i-ms-2": {
+   "days": "LMMMMM",
+   "escalation": "medium"
+  },
+  "i-ms-3": {
+   "days": "LLLM",
+   "escalation": "low"
+  },
+  "i-ms-5": {
+   "days": "LLL",
+   "escalation": "low"
+  },
+  "i-ms-6": {
+   "days": "LLLLL",
+   "escalation": "low"
+  },
+  "i-ms-7": {
+   "days": "LMLL",
+   "escalation": "low"
+  },
+  "i-ms-8": {
+   "days": "LLMMLMM",
+   "escalation": "medium"
+  },
+  "i-ms-9": {
+   "days": "LLLLMM",
+   "escalation": "medium"
+  },
+  "i-ms-10": {
+   "days": "HMLLL",
+   "escalation": "low"
+  },
+  "i-ms-11": {
+   "days": "LLL",
+   "escalation": "low"
+  },
+  "i-ms-12": {
+   "days": "LMHMM",
+   "escalation": "medium"
+  },
+  "i-mix-1": {
+   "days": "LLLLL",
+   "escalation": "low"
+  },
+  "i-mix-2": {
+   "days": "LMMMMH",
+   "escalation": "high"
+  },
+  "i-mix-3": {
+   "days": "LLMH",
+   "escalation": "crisis"
+  }
+ }
+}
