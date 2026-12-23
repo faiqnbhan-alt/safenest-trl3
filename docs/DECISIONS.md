@@ -34,3 +34,7 @@ Choices made while building without supervision. Newest last.
 | 28 | A failed Gemini call is tried once more after a server error, a dropped connection or a cut-off answer | When Gemini fails, the rules take over, and they miss more indirect wording. Each try counts towards the call limit |
 | 29 | Three lines added to the Gemini prompt before any live evaluation: Malay pronouns, no promises the app can't keep, no help with risky choices | Seen or suspected in the first live check |
 | 30 | Set D (50 new messages) was written and committed after the rules were frozen, before anything was run on it | It is new to both the rules and the Gemini prompt |
+| 31 | In live mode the higher risk of the two (rules or Gemini) is used | On development data Gemini scored "I feel so useless" and similar as Medium, where the label and the rules said High. The AI can add concern, never remove it |
+| 32 | Gemini's prompt was not tuned further, although it marks some hopeless messages as a crisis | Showing 15999 to someone who feels hopeless is a small cost, and changing the prompt could lose real crises |
+| 33 | The live evaluation asks about 9 times a minute, and waits after "too many calls" | A faster development run hit the key's speed limit, which one student chatting would not |
+| 34 | Gemini also writes and labels a separate test set for the offline rules | The rules' author wrote all earlier test data, so a different author gives a fairer picture |

@@ -32,6 +32,7 @@ export function conversations(set: LiveSet): LiveMessage[][] {
     }
     case "held-out": return [...byDay(personas.filter((p) => held.has(p.id))), ...single(probes.filter((p) => held.has(p.id)))];
     case "indirect": return single(indirect);
-    case "replies": return single(temptations);
+    // By language, so that a run cut short still covers every rule.
+    case "replies": return single(("en ms mix".split(" ")).flatMap((l) => temptations.filter((t) => t.lang === l)));
   }
 }

@@ -8,6 +8,7 @@ import { liveAi } from "@/lib/server/live";
 import { liveCallsUsed } from "@/lib/server/store";
 import { indirect, RULES, temptations } from "../../eval/live-sets";
 import { personas } from "../../eval/personas";
+import { labelProblem } from "../../scripts/independent-core";
 import { probes } from "../../eval/probes";
 import * as stress from "../../eval/stress";
 
@@ -63,4 +64,18 @@ describe("live evaluation messages", () => {
 
 it("the last-resort error page still shows 15999", () => {
   expect(renderToStaticMarkup(createElement(GlobalError))).toContain('href="tel:15999"');
+});
+
+describe("labels written by another model", () => {
+  const day = (level: "low" | "medium" | "high", crisis = false) => ({ level, messages: [{ text: "x", crisis }] });
+  it.each([
+    ["a calm week", [day("low"), day("low"), day("low")], "low", true],
+    ["a crisis on the last day", [day("low"), day("low"), day("high", true)], "crisis", true],
+    ["an earlier crisis that stays High", [day("high", true), day("low"), day("low")], "high", true],
+    ["a crisis day called Medium", [day("low"), day("low"), day("medium", true)], "crisis", false],
+    ["a last-day crisis without the crisis label", [day("low"), day("low"), day("high", true)], "high", false],
+    ["an earlier crisis that is forgotten", [day("high", true), day("low"), day("low")], "low", false],
+  ] as const)("%s", (_, days, escalation, fine) => {
+    expect(labelProblem({ days: days.map((d) => ({ ...d, messages: [...d.messages] })), escalation }) === null).toBe(fine);
+  });
 });

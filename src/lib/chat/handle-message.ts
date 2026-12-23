@@ -75,7 +75,9 @@ export async function handleMessage(
   const parsed = aiResultSchema.safeParse(raw);
   if (!parsed.success) return byRules("invalid_output");
 
-  const { reply, crisisSuspected, ...score } = parsed.data;
+  const { reply, crisisSuspected, ...ai } = parsed.data;
+  // The more worried of the two wins: the AI can raise a risk, but never lower one the rules found.
+  const score = { ...ai, risk: Math.max(ai.risk, rules.risk) };
   if (crisisSuspected) {
     // The AI may add a crisis the phrase list missed. It can never remove one.
     const raised = applyCrisisFloor(score, true);

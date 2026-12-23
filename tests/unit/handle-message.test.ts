@@ -46,6 +46,13 @@ describe("live mode", () => {
     const r = await handleMessage({ text: "long day" }, { ai: async () => good });
     expect(r).toMatchObject({ source: "live", reply: good.reply, score: { risk: 50, crisis: false } });
   });
+  it("never lets the AI lower a risk the rules found", async () => {
+    const text = "I feel so worthless and hopeless";
+    const rules = (await handleMessage({ text })).score.risk;
+    expect(rules).toBeGreaterThanOrEqual(65);
+    expect((await handleMessage({ text }, { ai: async () => ({ ...good, risk: 5 }) })).score.risk).toBe(rules);
+    expect((await handleMessage({ text: "long day" }, { ai: async () => ({ ...good, risk: 80 }) })).score.risk).toBe(80);
+  });
   it("lets the AI raise a crisis the phrase list missed", async () => {
     const r = await handleMessage({ text: "I gave my cat to my neighbour, she'll need a home after this week" }, { ai: async () => ({ ...good, crisisSuspected: true }) });
     expect(r.score).toMatchObject({ crisis: true, risk: 95 });

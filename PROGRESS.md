@@ -12,5 +12,9 @@ Rules that still apply: never read `.env`; never replace `eval/results/held-out-
 - [x] Engine frozen, held-out run once, `docs/EVALUATION.md`, counselor checklist
 - [x] README, CI, safety review, fresh clone, `docs/HANDOFF.md`
 - [x] First real Gemini calls (29 of 300 used)
-- [ ] Measure live-mode accuracy (optional)
+- [x] Audit against the brief (24 December 2026): error pages, sending while a reply loads, automatic deletion after 7 days
+- [x] Live mode checked on development data; prompt and rules frozen
+- [ ] Live evaluation, each set once: `npm run eval:live -- held-out`, then `indirect`, then `replies`. A stopped run continues with the same command
+- [ ] `npm run eval:independent` (Gemini writes and labels new student weeks), commit the file, then run the rules on it once
+- [ ] Add both to `scripts/eval.ts`, the README and `docs/HANDOFF.md`, then push
 - [ ] Counselor review

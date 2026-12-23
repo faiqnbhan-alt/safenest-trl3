@@ -19,10 +19,12 @@ import { liveCallsUsed, liveCap } from "../src/lib/server/store";
 import { LIVE_SETS, conversations, liveFile, promptHash, readLive, type LiveRun, type LiveSet } from "./live-core";
 
 const WORKERS = 3;
-/** At most about 14 calls a minute, so a free key's speed limit does not distort the result. */
-const GAP_MS = 4_200;
+/** About 9 calls a minute. A free key has a speed limit, which one student chatting would not reach. */
+const GAP_MS = 6_500;
+/** After "HTTP 429: too many calls", wait and ask the same message again. No answer was given, so none is replaced. */
+const SPEED_LIMIT_PAUSE_MS = 35_000;
 /** Calls this script never uses. */
-const KEEP_FOR_DEMOS = 40;
+const KEEP_FOR_DEMOS = 20;
 /** This many failures in a row means the service or quota is down, not that the AI did badly. They are not stored. */
 const OUTAGE = 5;
 const sleep = (ms: number) => new Promise((done) => setTimeout(done, Math.max(0, ms)));
@@ -42,6 +44,14 @@ async function main() {
   let stopped = "";
   const save = () => { mkdirSync("eval/results", { recursive: true }); writeFileSync(liveFile(set), `${JSON.stringify(run, null, 1)}\n`); };
 
+  /** Waits for a free slot, or stops the run when only the calls kept for demos are left. */
+  async function turnToCall() {
+    if (liveCap() - liveCallsUsed(getDb()) <= KEEP_FOR_DEMOS) { stopped = `only ${KEEP_FOR_DEMOS} calls are left, and they are kept for demos`; return; }
+    const start = Math.max(Date.now(), nextStart);
+    nextStart = start + GAP_MS;
+    await sleep(start - Date.now());
+  }
+
   async function worker() {
     for (let c = todo.shift(); c && !stopped; c = todo.shift()) {
       const history: Turn[] = [];
@@ -50,14 +60,21 @@ async function main() {
         let answer = run.answers[id];
         if (!answer) {
           if (!detectCrisis(text).fired) {
-            if (liveCap() - liveCallsUsed(getDb()) <= KEEP_FOR_DEMOS) { stopped = `only ${KEEP_FOR_DEMOS} calls are left, and they are kept for demos`; return; }
-            const start = Math.max(Date.now(), nextStart);
-            nextStart = start + GAP_MS;
-            await sleep(start - Date.now());
+            await turnToCall();
+            if (stopped) return;
           }
           const errors: string[] = [];
-          const began = Date.now();
-          const h = await handleMessage({ text, history: history.slice(-8), turn }, { ai: liveAi({ onError: (kind) => errors.push(kind) }) });
+          let began = Date.now();
+          const ask = () => handleMessage({ text, history: history.slice(-8), turn }, { ai: liveAi({ onError: (kind) => errors.push(kind) }) });
+          let h = await ask();
+          for (let again = 0; again < 3 && h.fallback && errors.at(-1) === "HTTP 429"; again++) {
+            nextStart = Math.max(nextStart, Date.now() + SPEED_LIMIT_PAUSE_MS);
+            await turnToCall();
+            if (stopped) return;
+            began = Date.now();
+            h = await ask();
+          }
+          if (h.fallback && errors.at(-1) === "HTTP 429") { stopped = "the key's speed or daily limit is used up"; return; }
           answer = { text, score: h.score, reply: h.reply, source: h.source, ...(h.fallback ? { fallback: h.fallback } : {}), ...(errors.length ? { errors } : {}), ms: Date.now() - began };
           run.answers[id] = answer;
           failed = h.fallback === "error" || h.fallback === "timeout" ? [...failed, id] : [];
