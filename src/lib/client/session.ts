@@ -42,10 +42,19 @@ export interface MyWeek { today: string; trend: Pick<Trend, "level" | "early" | 
 
 /** The chat request in flight, if any. Deleting waits for it, so a late score cannot be saved afterwards. */
 let pendingChat: Promise<unknown> = Promise.resolve();
+let deleting = false;
+
+let lastReply: Promise<void> = Promise.resolve();
+/** Answers messages one at a time, in the order they were sent. */
+export function inOrder(task: () => Promise<void>): Promise<void> {
+  lastReply = lastReply.then(task).catch(() => {});
+  return lastReply;
+}
 
 export const api = {
   status: () => call<{ mode: "mock" | "live" }>("/api/status"),
   chat: (body: { text: string; turn: number; externalAiAgreed: boolean; history: { role: ChatTurn["role"]; text: string }[] }) => {
+    if (deleting) return Promise.reject(new Error("deleting"));
     const request = call<ChatReply>("/api/chat", { method: "POST", body });
     pendingChat = request.catch(() => {});
     return request;
@@ -55,11 +64,16 @@ export const api = {
     call<{ caseCode: string | null }>("/api/handoff", { method: "POST", body }),
   /** Clears the server first, so a failure never leaves data behind with no way to reach it. */
   async deleteEverything() {
-    await pendingChat;
-    if (tokenStore.get()) await call("/api/me", { method: "DELETE" });
-    tokenStore.clear();
-    chatStore.clear();
-    agreementStore.clear();
-    voiceStore.clear();
+    deleting = true; // messages still waiting their turn are not sent
+    try {
+      await pendingChat;
+      if (tokenStore.get()) await call("/api/me", { method: "DELETE" });
+      tokenStore.clear();
+      chatStore.clear();
+      agreementStore.clear();
+      voiceStore.clear();
+    } finally {
+      deleting = false;
+    }
   },
 };

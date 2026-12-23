@@ -4,10 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Bird, type BirdState } from "@/components/Bird";
 import { CrisisCard } from "@/components/CrisisCard";
 import { ruleReply } from "@/lib/chat/reply-rules";
-import { agreementStore, api, chatStore, voiceStore, type ChatTurn } from "@/lib/client/session";
+import { agreementStore, api, chatStore, inOrder, voiceStore, type ChatTurn } from "@/lib/client/session";
 import { useHydrated } from "@/lib/client/store";
 import { speak, stopSpeaking, useDictation } from "@/lib/client/voice";
-import { detectCrisis } from "@/lib/risk/crisis";
+import { detectCrisis, type CrisisResult } from "@/lib/risk/crisis";
 import { scoreMessageOffline } from "@/lib/risk/engine";
 import { supportFor } from "@/lib/support";
 import { SupportCard } from "./SupportCard";
@@ -28,7 +28,8 @@ function Conversation({ live }: { live: boolean }) {
   const { turns, crisis, support } = chatStore.use();
   const voice = voiceStore.use();
   const [draft, setDraft] = useState("");
-  const [waiting, setWaiting] = useState(false);
+  const [pending, setPending] = useState(0);
+  const waiting = pending > 0;
   const [speaking, setSpeaking] = useState(false);
   const [greeting, setGreeting] = useState(GREETING);
   const [askVoice, setAskVoice] = useState<false | "speak" | "read">(false);
@@ -57,40 +58,53 @@ function Conversation({ live }: { live: boolean }) {
     speakTimer.current = setTimeout(() => setSpeaking(false), Math.min(4500, 900 + text.length * 22));
   }
 
-  async function send() {
+  /** Shows the message and checks it for a crisis at once, even while an earlier reply is still on its way. */
+  function send() {
     const text = draft.trim();
-    if (!text || waiting) return;
+    if (!text) return;
     dictation.cancel();
-    const before = chatStore.get().turns;
-    const turn = before.filter((t) => t.role === "user").length;
     // Runs in the browser before any network request, so 15999 never waits for a server.
     const local = detectCrisis(text);
+    const mine: ChatTurn = { id: chatStore.get().turns.length, role: "user", text };
     chatStore.set((s) => ({
-      turns: [...s.turns, { id: s.turns.length, role: "user", text }],
+      turns: [...s.turns, mine],
       crisis: s.crisis || local.fired,
       support: local.fired ? supportFor("crisis") : null,
     }));
     setDraft("");
-    setWaiting(true);
+    // On a phone, closing the keyboard keeps the 15999 card in view.
+    if (local.fired && window.matchMedia("(pointer: coarse)").matches) inputRef.current?.blur();
+    else inputRef.current?.focus();
+    setPending((n) => n + 1);
+    void inOrder(() => answer(mine, local)).then(() => setPending((n) => n - 1));
+  }
+
+  async function answer(mine: ChatTurn, local: CrisisResult) {
+    const now = chatStore.get().turns;
+    if (!now.includes(mine)) return; // the chat was deleted while this message waited its turn
+    const { text } = mine;
+    // What came before this message, plus replies that have arrived since.
+    const before = now.filter((t) => t.id < mine.id || t.role === "companion");
+    const turn = before.filter((t) => t.role === "user").length;
 
     let reply: Omit<ChatTurn, "id">;
     try {
       const history = live ? before.slice(-8).map(({ role, text: t }) => ({ role, text: t })) : [];
       const r = await api.chat({ text, turn, externalAiAgreed: live, history });
       reply = { role: "companion", text: r.reply, uncounted: !r.counted };
-      chatStore.set((s) => ({ ...s, crisis: s.crisis || r.crisis, support: r.crisis || local.fired ? supportFor("crisis") : r.support }));
+      chatStore.set((s) => {
+        const urgent = r.crisis || local.fired || s.support?.escalation === "crisis";
+        return { ...s, crisis: s.crisis || r.crisis, support: urgent ? supportFor("crisis") : r.support };
+      });
     } catch {
       // Server unreachable: the same rules run here in the browser.
       const score = scoreMessageOffline(text);
       reply = { role: "companion", text: ruleReply(text, score, { mention: local.mention, turn }), offline: true };
     }
     // "Delete my data" may have been used while the reply was on its way.
-    if (chatStore.get().turns.length > 0) {
-      chatStore.set((s) => ({ ...s, turns: [...s.turns, { id: s.turns.length, ...reply }] }));
-      animateReply(reply.text);
-    }
-    setWaiting(false);
-    inputRef.current?.focus();
+    if (!chatStore.get().turns.includes(mine)) return;
+    chatStore.set((s) => ({ ...s, turns: [...s.turns, { id: s.turns.length, ...reply }] }));
+    animateReply(reply.text);
   }
 
   function decline() {
@@ -154,19 +168,19 @@ function Conversation({ live }: { live: boolean }) {
               </div>
             )}
             {dictation.error && <p role="status" className="mb-2 text-sm text-rose">{dictation.error}</p>}
-            <form className="flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); void send(); }}>
+            <form className="flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); send(); }}>
               <label htmlFor="message" className="sr-only">Your message</label>
               <textarea id="message" ref={inputRef} value={draft} rows={1} maxLength={MAX} placeholder="Type how today felt"
                 className="field-sizing-content max-h-36 min-h-12 flex-1 resize-none rounded-3xl border-2 border-lilac bg-white px-4 py-2.5 placeholder:text-plum-soft"
                 onChange={(e) => setDraft(e.target.value)}
-                onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(); } }} />
+                onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); } }} />
               {dictation.supported && (
                 <button type="button" onClick={toggleMic} aria-pressed={dictation.listening} aria-label={dictation.listening ? "Stop voice input" : "Speak instead of typing"}
                   className="grid size-12 shrink-0 place-items-center rounded-full bg-lavender hover:bg-lilac aria-pressed:bg-rose aria-pressed:text-white">
                   <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
                 </button>
               )}
-              <button type="submit" className="btn btn-main min-h-12 shrink-0" disabled={!draft.trim() || waiting}>Send</button>
+              <button type="submit" className="btn btn-main min-h-12 shrink-0" disabled={!draft.trim()}>Send</button>
             </form>
             {(dictation.supported || voice.readAloud) && (
               <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-plum-soft">

@@ -24,7 +24,7 @@ export function Welcome() {
       {mode === "live" && (
         <div className="mt-5 rounded-2xl bg-lavender p-5" data-testid="live-notice">
           <h2 className="text-lg">Messages go to an external AI provider</h2>
-          <p className="mt-1">With AI replies on, what you type is sent to Google Gemini. Depending on the plan, Google may use it to improve its products and people may review it. Never include personal details.</p>
+          <p className="mt-1">With AI replies on, what you type is sent to Google Gemini. Depending on the plan, Google may use it to improve its products and people may review it. Sent messages can&apos;t be taken back. Never include personal details.</p>
           <label className="mt-4 flex items-start gap-3">
             <input type="checkbox" className="mt-1 size-5 accent-rose" checked={ticked} onChange={(e) => setTicked(e.target.checked)} />
             <span>I am 18 or older, and I agree to my messages being sent to Google Gemini.</span>

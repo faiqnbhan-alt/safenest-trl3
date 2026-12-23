@@ -33,6 +33,13 @@ export function declinedRecently(db: DatabaseSync, owner: string, now = Date.now
   return row?.decision === "declined";
 }
 
+/** Deletes rows from every device that are too old to affect a trend. Nothing in the app reads them. */
+export function purgeOld(db: DatabaseSync, today: string, now = Date.now()): void {
+  const { windowDays } = THRESHOLDS.trend;
+  db.prepare("DELETE FROM scores WHERE day <= date(?, ?)").run(today, `-${windowDays} days`);
+  db.prepare("DELETE FROM handoffs WHERE at < ?").run(now - windowDays * 86_400_000);
+}
+
 /** Removes every row linked to this device. Returns how many rows went. */
 export function deleteOwner(db: DatabaseSync, owner: string): number {
   const a = db.prepare("DELETE FROM scores WHERE owner = ?").run(owner).changes;

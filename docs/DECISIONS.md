@@ -14,7 +14,7 @@ Choices made while building without supervision. Newest last.
 | 8 | The held-out split was kept as the seed produced it, even though no English or Malay "rising to High" persona landed in it | Re-rolling the seed until it looks good would bias the result |
 | 9 | Live mode uses `generateContent`, not Google's Interactions API | The Interactions API stores conversations by default |
 | 10 | One AI call returns both the score and the reply | Half the calls, and the reply is written with the same reading of the message |
-| 11 | A detected crisis never goes to the AI | The safety reply must be instant and predictable |
+| 11 | The reply to a detected crisis never involves the AI | The safety reply must be instant and predictable. In live mode the message can still reach Gemini afterwards as chat history, if the student keeps talking |
 | 12 | Message text is not stored on the server at all | It isn't needed for a trend. The chat lives in the browser tab only |
 | 13 | Campus shares are rounded to 5% and no campus total is shown | A total would let someone work out the hidden small groups |
 | 14 | `@axe-core/playwright` added as a test tool | Automatic accessibility checks on every main page |
@@ -28,3 +28,9 @@ Choices made while building without supervision. Newest last.
 | 22 | `npm start` and `npm run dev` listen on this laptop only | The prototype has no rate limits, so it should not be open to the local network |
 | 23 | First live check: 29 Gemini calls with made-up messages. 26 answered, 3 failed early on for an unrecorded reason and fell back to rules | The log now records a safe error code. In every try, Gemini flagged two indirect crisis messages that the rules miss. Two sentences are an example, not a measurement |
 | 24 | Live timeout raised from 12 to 15 seconds. Thinking level kept at "low" | Replies took up to 10 seconds. "Minimal" was not clearly faster in 6 paired calls |
+| 25 | Error pages show 15999, including the last-resort page | A crash used to take the 15999 bar away with the rest of the page |
+| 26 | Messages can be sent while a reply is loading. They are answered in order | In live mode a crisis message could wait up to 15 seconds before the app even checked it |
+| 27 | Scores and hand-off choices older than 7 days are deleted automatically | Nothing reads them, and keeping less is safer |
+| 28 | A failed Gemini call is tried once more after a server error, a dropped connection or a cut-off answer | When Gemini fails, the rules take over, and they miss more indirect wording. Each try counts towards the call limit |
+| 29 | Three lines added to the Gemini prompt before any live evaluation: Malay pronouns, no promises the app can't keep, no help with risky choices | Seen or suspected in the first live check |
+| 30 | Set D (50 new messages) was written and committed after the rules were frozen, before anything was run on it | It is new to both the rules and the Gemini prompt |

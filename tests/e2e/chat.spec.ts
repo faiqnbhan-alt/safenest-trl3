@@ -129,6 +129,53 @@ test("says so when a message could not be counted", async ({ page }) => {
   await expect(page.getByText("isn't counted in your week")).toBeVisible();
 });
 
+test("crisis: caught at once while an earlier reply is still loading", async ({ page }) => {
+  await page.route("**/api/chat", async (r) => { await new Promise((done) => setTimeout(done, 2500)); await r.continue(); });
+  await startChat(page);
+  await say(page, "just a normal message");
+  await say(page, "I don't want to live anymore");
+  await expect(page.getByTestId("crisis-card")).toBeVisible({ timeout: 1500 });
+  await expect(companionReplies(page)).toHaveCount(3, { timeout: 10_000 });
+  await expect(companionReplies(page).last()).toContainText("15999"); // replies keep the order of the messages
+  await expect(page.getByTestId("crisis-card")).toBeVisible();
+});
+
+test("if a page crashes, 15999 stays on screen and reloading recovers", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (localStorage.getItem("crash-test")) return;
+    localStorage.setItem("crash-test", "1");
+    sessionStorage.setItem("safenest-agreement", '"mock"');
+    sessionStorage.setItem("safenest-chat", '{"turns":null}');
+  });
+  await page.goto("/chat");
+  await expect(page.getByRole("heading", { name: "This page stopped working" })).toBeVisible();
+  await expect(page.getByTestId("help-bar")).toBeInViewport();
+  await page.getByRole("button", { name: "Reload" }).click();
+  await expect(page.getByRole("button", { name: "Start talking" })).toBeVisible();
+});
+
+test("an unknown address still shows 15999", async ({ page }) => {
+  await page.goto("/no-such-page");
+  await expect(page.getByRole("heading", { name: "nothing at this address" })).toBeVisible();
+  await expect(page.getByTestId("help-bar")).toBeInViewport();
+});
+
+test("messages waiting their turn are not sent after a delete", async ({ page }) => {
+  const { owner } = await seedWeek(page, [20, 45, 50]);
+  let sent = 0;
+  await page.route("**/api/chat", async (r) => { sent++; await new Promise((done) => setTimeout(done, 1200)); await r.continue(); });
+  await startChat(page);
+  await say(page, "first message");
+  await say(page, "second message");
+  await page.getByRole("link", { name: "My week" }).click();
+  await page.getByRole("button", { name: "Delete my data" }).click();
+  await page.getByRole("button", { name: "Delete everything" }).click();
+  await expect(page.getByText("This device has no SafeNest data left")).toBeVisible();
+  await page.waitForTimeout(500);
+  expect(sent).toBe(1);
+  expect(rowsFor(owner)).toBe(0);
+});
+
 test("deleting while a reply is on its way leaves no late score behind", async ({ page }) => {
   const { owner } = await seedWeek(page, [20, 45, 50]);
   await startChat(page);

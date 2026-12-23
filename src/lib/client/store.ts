@@ -34,6 +34,12 @@ export function createStore<T>(key: string, area: "local" | "session", initial: 
   return { get, set, clear, use };
 }
 
+/** Used by the error pages. A damaged chat in this tab is the likeliest cause of a crash, so it is cleared first. */
+export function reloadClean() {
+  try { window.sessionStorage.clear(); } catch { /* storage blocked */ }
+  window.location.reload();
+}
+
 const noop = () => () => {};
 /** False during server rendering and the first paint, true afterwards. */
 export const useHydrated = () => useSyncExternalStore(noop, () => true, () => false);

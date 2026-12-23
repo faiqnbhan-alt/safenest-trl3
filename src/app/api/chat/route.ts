@@ -3,9 +3,10 @@ import { handleMessage } from "@/lib/chat/handle-message";
 import { escalationFor, type Trend } from "@/lib/risk/trend";
 import type { Escalation } from "@/lib/risk/schema";
 import { getDb } from "@/lib/server/db";
-import { geminiCall, liveConfigured } from "@/lib/server/gemini";
-import { badToken, errorKind, json, logProblem, ownerFrom } from "@/lib/server/http";
-import { declinedRecently, loadTrend, malaysiaDay, saveScore, takeLiveCall } from "@/lib/server/store";
+import { liveConfigured } from "@/lib/server/gemini";
+import { badToken, json, logProblem, ownerFrom } from "@/lib/server/http";
+import { liveAi } from "@/lib/server/live";
+import { declinedRecently, loadTrend, malaysiaDay, purgeOld, saveScore } from "@/lib/server/store";
 import { supportFor } from "@/lib/support";
 
 const bodySchema = z.object({
@@ -23,20 +24,7 @@ export async function POST(req: Request) {
   if (!body.success) return json({ error: "Messages must be between 1 and 1,000 characters." }, 400);
   const { externalAiAgreed, ...input } = body.data;
 
-  const wantsLive = externalAiAgreed && liveConfigured();
-  const handled = await handleMessage(input, {
-    ai: wantsLive
-      ? async (x) => {
-          if (!takeLiveCall(getDb())) throw new Error("cap");
-          try {
-            return await geminiCall()(x);
-          } catch (e) {
-            logProblem("live call", errorKind(e));
-            throw e;
-          }
-        }
-      : undefined,
-  });
+  const handled = await handleMessage(input, { ai: externalAiAgreed && liveConfigured() ? liveAi() : undefined });
   if (handled.fallback) logProblem("live reply", handled.fallback);
 
   // Storage problems must not stop a reply or hide 15999.
@@ -46,6 +34,7 @@ export async function POST(req: Request) {
   try {
     const db = getDb();
     saveScore(db, owner, today, handled.score);
+    purgeOld(db, today);
     trend = loadTrend(db, owner, today);
     declined = declinedRecently(db, owner);
   } catch {

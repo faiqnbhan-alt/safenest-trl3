@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { WeekChart, type ChartDay } from "@/components/WeekChart";
 import { CrisisCard } from "@/components/CrisisCard";
-import { api, type MyWeek } from "@/lib/client/session";
+import { agreementStore, api, type MyWeek } from "@/lib/client/session";
 import { LEVEL_LABEL, TOPIC_LABEL, dayLabel } from "@/lib/labels";
 import { NEXT_STEP } from "@/lib/next-step";
 
@@ -91,6 +91,7 @@ function DeleteData({ onDeleted }: { onDeleted: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(false);
+  const live = agreementStore.use() === "live";
   async function confirm() {
     setBusy(true);
     try {
@@ -106,11 +107,11 @@ function DeleteData({ onDeleted }: { onDeleted: () => void }) {
   return (
     <section aria-labelledby="data-title" className="mt-12 border-t border-lavender pt-6">
       <h2 id="data-title" className="text-lg">Your data</h2>
-      <p className="mt-1 max-w-xl text-plum-soft">SafeNest keeps a mood, topics and a level for each message. Delete them, along with this chat and your device token, whenever you want.</p>
+      <p className="mt-1 max-w-xl text-plum-soft">SafeNest keeps a mood, topics and a level for each message. Delete them, along with this chat and your device token, whenever you want. Scores older than a week are removed automatically.</p>
       <button className="btn btn-line mt-4" onClick={() => dialog.current?.showModal()}>Delete my data</button>
       <dialog ref={dialog} aria-labelledby="delete-title" className="m-auto w-[min(92vw,26rem)] rounded-2xl bg-white p-6 text-plum backdrop:bg-plum/70">
         <h2 id="delete-title" className="text-xl">Delete everything?</h2>
-        <p className="mt-2">This removes your week, your hand-off choices and this chat. It can&apos;t be undone.</p>
+        <p className="mt-2">This removes your week, your hand-off choices and this chat. It can&apos;t be undone.{live && " Messages already sent to Google can't be taken back."}</p>
         {error && <p role="alert" className="mt-3 text-rose">Nothing was deleted because the server isn&apos;t answering. Try again in a moment.</p>}
         <div className="mt-5 flex flex-wrap gap-2">
           <button className="btn btn-help" disabled={busy} onClick={() => void confirm()}>Delete everything</button>

@@ -50,6 +50,16 @@ describe("chat API", () => {
 });
 
 describe("privacy", () => {
+  it("removes scores that are too old to affect a trend", async () => {
+    const db = getDb();
+    const ago = (n: number) => malaysiaDay(new Date(Date.now() - n * 86_400_000));
+    const add = db.prepare("INSERT INTO scores (owner, day, mood, topics, risk, confidence, crisis) VALUES (?, ?, 'sad', '[]', 50, 0.5, 0)");
+    for (const n of [6, 7, 30]) add.run(ownerOf(A), ago(n));
+    await say("had a normal day");
+    const days = db.prepare("SELECT day FROM scores WHERE owner = ? ORDER BY day").all(ownerOf(A)).map((r) => (r as { day: string }).day);
+    expect(days).toEqual([ago(6), ago(0)]);
+  });
+
   it("logs only a code for a failed live call, never its message", () => {
     const secret = "saya sedih key=AAAA";
     expect(errorKind(Object.assign(new Error(secret), { status: 503 }))).toBe("HTTP 503");
