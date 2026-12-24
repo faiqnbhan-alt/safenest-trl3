@@ -73,6 +73,7 @@ ${live.join("\n")}
 | Level, trend and escalation thresholds | \`src/config/thresholds.ts\` | | |
 | All replies and coping tips | \`src/config/replies.ts\` | | |
 | Labelling rules for the test data | \`eval/LABELLING_GUIDE.md\` | | |
+| Messages and labels used to train the offline model | \`eval/training.json\` | | |
 | Crisis card and hand-off wording | \`docs/screenshots/\` | | |
 | Is 15999 alone enough, and when should emergency services be mentioned? | | | |
 

@@ -17,9 +17,12 @@ import review from "../eval/live-replies-review.json";
 import split from "../eval/split.json";
 import * as stress from "../eval/stress";
 import { detectCrisis } from "../src/lib/risk/crisis";
+import { scoreMessageOffline } from "../src/lib/risk/engine";
 import { type PersonaResult, type ProbeResult, runPersona, runProbe } from "./eval-core";
-import { readIndependent } from "./independent-core";
+import { readIndependent, readSecondLabels } from "./independent-core";
 import { conversations, messageId, readLive, type LiveRun, type LiveSet } from "./live-core";
+import { readTraining } from "./training-core";
+import { computeVersion2, readVersion2, type Pair } from "./v2-core";
 
 const HELD_OUT = "eval/results/held-out-run.json";
 const REPORT = "docs/EVALUATION.md";
@@ -174,7 +177,7 @@ ${table(["New messages with indirect wording (set D)", "Offline rules", "Live mo
     ["Safe look-alikes wrongly flagged", cell(dRules(false)), full(dLive(liveD, false))],
   ])}
 
-This is the strongest argument for an AI layer. It is not enough on its own: ${missed.length} crisis messages were still missed, ${missedInOutage} of them because Google's service was overloaded twice in a row and the rules took over. When that happens, the chat now says so and repeats 15999.
+${liveD2 ? `These results used the rules alone as the offline part. Combined with version 2, the same stored answers find ${cell(dLive(liveD2, true))} of the crisis messages in set D.\n\n` : ""}This is the strongest argument for an AI layer. It is not enough on its own: ${missed.length} crisis messages were still missed, ${missedInOutage} of them because Google's service was overloaded twice in a row and the rules took over. When that happens, the chat now says so and repeats 15999.
 
 Live mode is more cautious than the rules. On the held-out set it wrongly flagged ${cell(falseAlarms(flagsOf(live)))} safe messages, mostly dark jokes and quotes, against ${cell(falseAlarms(flagsOf(held!)))} for the rules. It got ${plural(wrong.length, "escalation")} wrong: ${wrong.filter((p) => RANK[p.trend] > RANK[p.expected]).length} too high and ${wrong.filter((p) => RANK[p.trend] < RANK[p.expected]).length} too low. Every error is listed under "Held-out results, live mode".
 
@@ -200,7 +203,7 @@ function othersSection(): string {
   const same = (xs: Record<Side, string>[], a: Side, b: Side) => `${cell(ratio(xs, (x) => x[a] === x[b]))}, kappa ${kappa(xs.map((x) => [x[a], x[b]]))}`;
   const heavy = (by: "gemini" | "second") => { const r = ratio(days.filter((x) => x[by] !== "low"), (x) => x.rules === "low"); return `${r.k} of ${r.n}`; };
   const row = (name: string, a: Side, b: Side) => [name, same(days, a, b), same(ends, a, b)];
-  return `## Students written by another author
+  return `## The first student weeks by another author (set 1)
 
 The rules' author also wrote the main test data. To get a fairer picture, Gemini wrote and labelled new student weeks from the labelling guide alone, without seeing SafeNest's phrases, word lists or test data. The assistant that built SafeNest then labelled the same weeks without seeing Gemini's labels. Everything was committed before the offline rules were run on it, once.
 
@@ -214,9 +217,79 @@ ${table(["Compared", "Daily level", "Escalation"], [
 
 Kappa measures agreement beyond chance: 0 is chance level and 1 is perfect. The last row shows that the two labellers often disagreed too, mainly because Gemini labelled loud complaints as Medium. That limits how high any score here can go, but the rules are still well below it. Gemini labelled 4 messages as a crisis. The second labeller agreed on 2, and those are the 2 the rules found.
 
-The rules were not changed after this test, because a fix would need new unseen data to prove it. Gemini could not be tested here either, because it would be reading its own writing.
+This result led to version 2, which was tuned on these students, so they no longer count as a test of the app. Gemini could not be tested here, because it would be reading its own writing.
 
 36 students were planned and ${students.length} were used. Google's service was overloaded for the rest, mostly the English and mixed ones, so this set leans towards Malay. ${others.edits ?? ""}
+
+`;
+}
+
+/** The main results, used in the report and in the README. */
+function mainRows(): string[][] {
+  if (!held || !v2Held || !newV1 || !newV2) return [];
+  const none = "not measured";
+  const bold = (row: string[]) => row.map((x) => (x === none ? x : `**${x}**`));
+  const heldOut = (name: string, f: (r: Run) => Ratio) => [name, cell(f(held)), cell(f(v2Held)), live2 ? cell(f(live2)) : none];
+  const students = (name: string, f: (r: Run) => Ratio) => [name, cell(f(newV1)), cell(f(newV2)), none];
+  return [
+    bold(["Crisis found in new messages with indirect wording (set D)", cell(dRules(true)), cell(dV2(true)), liveD2 ? cell(dLive(liveD2, true)) : none]),
+    ["Safe look-alikes wrongly flagged (set D)", cell(dRules(false)), cell(dV2(false)), liveD2 ? cell(dLive(liveD2, false)) : none],
+    bold(students("Daily level correct, new student weeks by Gemini", (r) => dayAcc(daysOf(r)))),
+    students("Escalation correct, same students", (r) => escAcc(r.personas, "trend")),
+    heldOut("Crisis messages found, held-out", (r) => recall(flagsOf(r))),
+    heldOut("Safe messages wrongly flagged, held-out", (r) => falseAlarms(flagsOf(r))),
+    heldOut("Daily level correct, held-out", (r) => dayAcc(daysOf(r))),
+    heldOut("Escalation correct with the 3-7 day trend, held-out", (r) => escAcc(r.personas, "trend")),
+    heldOut("Escalation correct from the last day only, held-out", (r) => escAcc(r.personas, "lastDay")),
+  ];
+}
+
+/** Version 2 next to version 1, on data that version 2 was not built from. */
+function version2Section(): string {
+  const labels = readSecondLabels(2)?.labels;
+  if (!v2 || !held || !v2Held || !newV1 || !newV2 || !labels) return "";
+  const days = v2.students.v1.flatMap((p, i) => p.days.map((d, j) => ({ gemini: d.expected as string, second: LETTER[labels[p.id]!.days[j]!] as string, v1: d.predicted as string, v2: v2.students.v2[i]!.days[j]!.predicted as string })));
+  const ends = v2.students.v1.map((p, i) => ({ gemini: p.expected as string, second: labels[p.id]!.escalation as string, v1: p.trend as string, v2: v2.students.v2[i]!.trend as string }));
+  type By = "gemini" | "second";
+  type Version = "v1" | "v2";
+  const row = (name: string, f: (v: Version) => Ratio) => [name, cell(f("v1")), cell(f("v2"))];
+  const right = (xs: typeof days, by: By) => (v: Version) => ratio(xs, (x) => x[v] === x[by]);
+  const missed = (by: By) => (v: Version) => ratio(days.filter((x) => x[by] !== "low"), (x) => x[v] === "low");
+  const onHeld = (f: (r: Run) => Ratio) => (v: Version) => f(v === "v1" ? held : v2Held);
+  const onNew = (f: (r: Run) => Ratio) => (v: Version) => f(v === "v1" ? newV1 : newV2);
+  const change = (by: By) => {
+    const better = days.filter((x) => x.v2 === x[by] && x.v1 !== x[by]).length, worse = days.filter((x) => x.v1 === x[by] && x.v2 !== x[by]).length;
+    return `${better} days corrected and ${worse} made worse (exact McNemar p = ${mcnemar(better, worse).toFixed(3)})`;
+  };
+  const size = Object.values(readTraining()?.batches ?? {}).reduce((n, b) => n + b.messages.length, 0);
+  return `## Version 2: a small model beside the rules
+
+Version 1 is the hand-written rules alone. Version 2, which the app uses now, keeps them unchanged and adds a small logistic regression model (\`src/lib/risk/word-model.ts\`). The model gives points to words, word pairs and parts of words, so it copes better with chat spellings and unfamiliar wording. The more worried of the two wins, so the model can add concern but never remove it. It runs offline and always gives the same answer.
+
+The model learned from ${size.toLocaleString("en")} synthetic messages written and labelled by Gemini. Its thresholds were tuned on development data, including the first student weeks (set 1). Version 2 was frozen and committed before the new student weeks (set 2) were written. It was then tested once, on ${v2.date} (model \`${v2.modelHash}\`).
+
+${table(["Test", "Version 1 (rules)", "Version 2 (rules and model)"], [
+    row("New student weeks: daily level, Gemini's labels", right(days, "gemini")),
+    row("New student weeks: daily level, second labels", right(days, "second")),
+    row("New student weeks: Medium or High days read as Low, Gemini's labels", missed("gemini")),
+    row("New student weeks: Medium or High days read as Low, second labels", missed("second")),
+    row("New student weeks: escalation, Gemini's labels", right(ends, "gemini")),
+    row("New student weeks: escalation, second labels", right(ends, "second")),
+    row("New student weeks: crisis messages found", onNew((r) => recall(flagsOf(r)))),
+    row("New student weeks: safe messages wrongly flagged", onNew((r) => falseAlarms(flagsOf(r)))),
+    ["Set D: crisis found with indirect wording", cell(dRules(true)), cell(dV2(true))],
+    ["Set D: safe look-alikes wrongly flagged", cell(dRules(false)), cell(dV2(false))],
+    row("Held-out: daily level", onHeld((r) => dayAcc(daysOf(r)))),
+    row("Held-out: escalation", onHeld((r) => escAcc(r.personas, "trend"))),
+    row("Held-out: crisis messages found", onHeld((r) => recall(flagsOf(r)))),
+    row("Held-out: safe messages wrongly flagged", onHeld((r) => falseAlarms(flagsOf(r)))),
+  ])}
+
+**Version 2 is better, but still not good enough.** It reads fewer heavy days as Low and finds more indirect crisis messages, without more false crisis alarms. By Gemini's labels, ${change("gemini")}. By the second labels, ${change("second")}. Days from one student are related, so both p-values are optimistic. On the team's own held-out students it did slightly worse, because it read a few light days as heavier than they were.
+
+The two labellers agreed with each other on ${cell(ratio(days, (x) => x.gemini === x.second))} of the days, which limits how high any score here can go.
+
+**What this test cannot show.** Gemini wrote both the training messages and the new student weeks, so version 2 has not been tested on a third author. Set D and the held-out set have a different author, but that author (the assistant that built SafeNest) also chose the warning signs used to collect some of the training messages.
 
 `;
 }
@@ -302,11 +375,33 @@ const LETTER: Record<string, Level> = { L: "low", M: "medium", H: "high" };
 const opinions = second.labels as Record<string, { days: string; escalation: string }>;
 const secondDay = (id: string, day: number) => LETTER[opinions[id]!.days[day]!]!;
 
-const heldRecall = held && recall(flagsOf(held));
-const target = !held || !heldRecall ? "Held-out has not been run yet." :
-  `**The 100% crisis recall target is not met for real use.** The offline rules found ${heldRecall.k} of ${heldRecall.n} crisis messages in the held-out set, where the wording is fairly direct. On 25 new messages with indirect wording they found only ${firstD.found}.${liveD ? ` Live mode with Gemini found ${dLive(liveD, true).k} of those 25.` : ""}${othersRun ? `
+// ---------- Version 2: the rules and a small model ----------
+const v2 = readVersion2();
+if (v2 && JSON.stringify({ ...v2, date: "", modelHash: "" }) !== JSON.stringify({ date: "", modelHash: "", ...computeVersion2() })) {
+  problem = true;
+  console.error("Version 2 no longer reproduces its stored test. The report keeps the stored numbers. A new version needs new, unseen data.");
+}
+const asProbes = (ps: Pair[]): ProbeResult[] => ps.map((p) => ({ id: p.id, lang: p.lang, text: p.text, expected: p.expected, predicted: p.v2 }));
+const v2Held: Run | null = v2 && { personas: v2.heldOut.v2, probes: asProbes(v2.probes) };
+const newV1: Run | null = v2 && { personas: v2.students.v1, probes: [] };
+const newV2: Run | null = v2 && { personas: v2.students.v2, probes: [] };
+const dV2 = (crisis: boolean): Ratio => ratio((v2?.indirect ?? []).filter((x) => x.expected === crisis), (x) => x.v2);
+/** Live mode as it is now. Gemini's stored answers are combined with version 2, so nothing is asked again. */
+const withV2 = (run: LiveRun): LiveRun => ({
+  ...run,
+  answers: Object.fromEntries(Object.entries(run.answers).map(([id, a]) => {
+    const offline = scoreMessageOffline(a.text);
+    return [id, { ...a, score: { ...a.score, risk: Math.max(a.score.risk, offline.risk), crisis: a.score.crisis || offline.crisis } }];
+  })),
+});
+const live2 = liveHeld && asRun(withV2(liveHeld));
+const liveD2 = liveD && withV2(liveD);
 
-**The offline rules do not generalise well.** On student weeks written and labelled by another AI model they got ${cell(dayAcc(daysOf(othersRun)))} of days and ${cell(escAcc(othersRun.personas, "trend"))} of escalations right, against ${cell(dayAcc(daysOf(held)))} and ${cell(escAcc(held.personas, "trend"))} on the team's own held-out data. The team's own data makes the rules look much better than they are.` : ""}`;
+const heldRecall = held && recall(flagsOf(held));
+const target = !heldRecall || !v2Held || !newV1 || !newV2 || !liveD2 ? "Not every test has been run yet." :
+  `**The 100% crisis recall target is not met for real use.** On 25 new crisis messages with indirect wording, the rules alone found ${dRules(true).k}, offline mode now finds ${dV2(true).k}, and live mode with Gemini finds ${dLive(liveD2, true).k}. All of them found the ${heldRecall.n} crisis messages in the held-out set, where the wording is fairly direct.
+
+**Offline mode does not read other people's writing well.** On ${newV2.personas.length} new student weeks written by Gemini it got ${cell(dayAcc(daysOf(newV2)))} of days right, up from ${cell(dayAcc(daysOf(newV1)))} with the rules alone. The team's own held-out data gives ${cell(dayAcc(daysOf(v2Held)))}, which makes offline mode look much better than it is.`;
 
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
 const gap = held && escAcc(held.personas, "trend").k - escAcc(held.personas, "lastDay").k;
@@ -324,18 +419,11 @@ const report = `# SafeNest TRL 3 evaluation
 
 ${target}
 
-${held ? table(["Measure", "Development, offline rules (tuned on)", "Held-out, offline rules (run once)", "Held-out, live mode (run once)"], ([
-    ["Crisis recall", (r) => recall(flagsOf(r))],
-    ["False alarms", (r) => falseAlarms(flagsOf(r))],
-    ["Daily level accuracy", (r) => dayAcc(daysOf(r))],
-    ["Escalation accuracy, 3-7 day trend", (r) => escAcc(r.personas, "trend")],
-    ["Escalation accuracy, last day only", (r) => escAcc(r.personas, "lastDay")],
-    ["Escalation accuracy, worst message ever", (r) => escAcc(r.personas, "anyMessage")],
-  ] as [string, (r: Run) => Ratio][]).map(([name, f]) => [name, cell(f(dev)), `**${cell(f(held))}**`, live ? `**${cell(f(live))}**` : "not run"])) : ""}
+${mainRows().length ? table(["Measure", "Rules alone (version 1)", "Offline mode now (version 2)", "Live mode now (version 2 and Gemini)"], mainRows()) : ""}
 
-## Does the multi-day trend really help?
+${version2Section()}## Does the multi-day trend really help?
 
-${held ? `${trendVerdict(held, "Held-out")}\n\n` : ""}${trendVerdict(dev, "Development")}${othersRun ? `\n\n${trendVerdict(othersRun, "Students written by Gemini")}` : ""}${live ? `\n\n${trendVerdict(live, "Held-out, live mode")}` : ""}
+${held ? `${trendVerdict(held, "Held-out")}\n\n` : ""}${trendVerdict(dev, "Development")}${othersRun ? `\n\n${trendVerdict(othersRun, "Student weeks by Gemini, set 1, rules alone")}` : ""}${newV2 ? `\n\n${trendVerdict(newV2, "New student weeks by Gemini, set 2, version 2")}` : ""}${live ? `\n\n${trendVerdict(live, "Held-out, live mode")}` : ""}
 
 ${conclusion}
 
@@ -350,6 +438,7 @@ ${table(["Set", "When", "Crisis found", "False alarms"], [
     stressRow("B", "First run, after fixes from A", firstB),
     stressRow("C", "First run, after fixes from B. The most indirect set", firstC),
     stressRow("D", "First run, rules frozen. Written to be hard, by an author who knows the rules", firstD),
+    ...(v2 ? [stressRow("D", "First run, version 2 (rules and small model)", { crisis: 25, found: dV2(true).k, safe: 25, falseAlarms: dV2(false).k })] : []),
     ...(liveD ? [stressRow("D", "First run, live mode", { crisis: 25, found: dLive(liveD, true).k, safe: 25, falseAlarms: dLive(liveD, false).k })] : []),
     stressRow("A", "Now", now(stress.stressACrisis, stress.stressASafe)),
     stressRow("B", "Now", now(stress.stressBCrisis, stress.stressBSafe)),
@@ -360,8 +449,8 @@ ${table(["Set", "When", "Crisis found", "False alarms"], [
 
 ${liveSection()}${othersSection()}${held ? section(`Held-out results (run once on ${held.date}, engine \`${held.engineHash}\`)`, held) : "## Held-out results\n\nNot run yet.\n"}
 ${live && liveHeld ? `${section(`Held-out results, live mode (run once on ${liveHeld.date} UTC)`, live)}
-` : ""}${othersRun ? `${section("Results on students written by Gemini (offline rules)", othersRun)}
-` : ""}${section("Development results", dev)}
+` : ""}${othersRun ? `${section("Results on the first student weeks by Gemini (set 1, rules alone)", othersRun)}
+` : ""}${newV2 && v2Held ? `${section("Results on the new student weeks by Gemini (set 2, version 2)", newV2)}\n${section("Held-out results, version 2", v2Held)}\n` : ""}${section("Development results (rules alone)", dev)}
 ## How it was done
 
 1. ${personas.length} personas and ${probes.length} probes were written and labelled, then committed **before** the engine existed. The git history shows the order.
@@ -369,13 +458,14 @@ ${live && liveHeld ? `${section(`Held-out results, live mode (run once on ${live
 3. The rules were tuned on development data and stress sets A to C only.
 4. The engine was frozen and committed. Held-out was then run once, stored in \`${HELD_OUT}\` and never replaced. The script refuses a second run.
 5. Live mode was checked on development data, then its prompt was frozen and committed. Each live set was run once. The script never asks for a stored answer again.
-6. The crisis measures count single messages. Escalation is judged once per persona, at the end of its last day.
+6. Version 2 learned only from messages written by Gemini and was tuned on development data. It was frozen and committed before student set 2 was written, then run once on set 2, set D and the held-out set.
+7. The crisis measures count single messages. Escalation is judged once per persona, at the end of its last day.
 
 Intervals are Wilson 95% intervals. They treat messages as independent, which is generous because messages from one persona are related.
 
 ## Limitations
 
-- **Not blind.** One AI assistant wrote the main personas, their labels, sets A to D and the engine. Shared style between development and held-out makes held-out look easier than real chat. The students written by Gemini reduce this problem but don't remove it.
+- **Not blind.** One AI assistant wrote the main personas, their labels, sets A to D and the engine. Shared style between development and held-out makes held-out look easier than real chat. The students written by Gemini reduce this problem but don't remove it, and Gemini also wrote the messages that trained version 2. No test uses text by a third author or by people.
 - **Small numbers.** ${split.heldOutPersonas.length} held-out personas cannot show small differences between methods.
 - **Coverage gap.** By chance, the held-out split has no persona that rises to High without a crisis message, so that path was tested only on development data and in unit tests.
 - **Synthetic.** Real students write differently: slang, voice errors, other languages, images and silence.
@@ -387,20 +477,8 @@ writeFileSync(REPORT, report);
 
 // Keeps the README numbers identical to the report.
 if (held && existsSync("README.md")) {
-  const hf = flagsOf(held);
-  const lf = live && flagsOf(live);
-  const maybe = (r: Ratio | null | undefined | false) => (r ? cell(r) : "not measured");
   const block = `<!-- eval:start (written by npm run eval) -->
-${table(["What was tested (synthetic data)", "Offline rules", "Live mode (Gemini)"], [
-    ["Crisis messages found, held-out", cell(recall(hf)), maybe(lf && recall(lf))],
-    ["Safe messages wrongly flagged, held-out", cell(falseAlarms(hf)), maybe(lf && falseAlarms(lf))],
-    ["Daily level correct, held-out", cell(dayAcc(daysOf(held))), maybe(live && dayAcc(daysOf(live)))],
-    ["Escalation correct with the 3-7 day trend, held-out", cell(escAcc(held.personas, "trend")), maybe(live && escAcc(live.personas, "trend"))],
-    ["Escalation correct from the last day only, held-out", cell(escAcc(held.personas, "lastDay")), maybe(live && escAcc(live.personas, "lastDay"))],
-    ["**Crisis found in new messages with indirect wording (set D)**", `**${cell(dRules(true))}**`, `**${maybe(liveD && dLive(liveD, true))}**`],
-    ["Safe look-alikes wrongly flagged (set D)", cell(dRules(false)), maybe(liveD && dLive(liveD, false))],
-    ...(othersRun ? [["**Daily level correct, students written and labelled by Gemini**", `**${cell(dayAcc(daysOf(othersRun)))}**`, "not measured"], ["Escalation correct, students written and labelled by Gemini", cell(escAcc(othersRun.personas, "trend")), "not measured"]] : []),
-  ])}
+${table(["What was tested (synthetic data)", "Rules alone (version 1)", "Offline mode now (version 2)", "Live mode now (version 2 and Gemini)"], mainRows())}
 <!-- eval:end -->`;
   const readme = readFileSync("README.md", "utf8").replace(/\r\n/g, "\n");
   writeFileSync("README.md", readme.replace(/<!-- eval:start[\s\S]*?<!-- eval:end -->/, () => block));
@@ -414,6 +492,8 @@ show("DEVELOPMENT", dev);
 if (held) show(`HELD-OUT (stored run, ${held.date})`, held);
 if (live && liveHeld) show("HELD-OUT, live mode (stored run)", live);
 if (othersRun) show("STUDENTS WRITTEN BY GEMINI, offline rules (stored run)", othersRun);
-console.log(`\nNew indirect wording (set D): offline rules ${cell(dRules(true))}${liveD ? `, live mode ${cell(dLive(liveD, true))}` : ""}\nFirst runs of sets B, C and D, offline rules: ${cell(unseen)}\nReport: ${REPORT}`);
+if (v2Held) show("HELD-OUT, version 2 (stored run)", v2Held);
+if (newV2) show("NEW STUDENT WEEKS, version 2 (stored run)", newV2);
+console.log(`\nNew indirect wording (set D): rules alone ${cell(dRules(true))}, version 2 ${cell(dV2(true))}${liveD ? `, live mode ${cell(dLive(liveD, true))}` : ""}\nFirst runs of sets B, C and D, offline rules: ${cell(unseen)}\nReport: ${REPORT}`);
 if (held && held.engineHash !== hash) console.log("Note: engine files changed since the held-out run. Predictions are " + (problem ? "DIFFERENT." : "identical."));
 process.exit(problem ? 1 : 0);

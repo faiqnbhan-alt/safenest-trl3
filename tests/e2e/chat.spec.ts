@@ -129,6 +129,14 @@ test("says so when a message could not be counted", async ({ page }) => {
   await expect(page.getByText("isn't counted in your week")).toBeVisible();
 });
 
+test("crisis: the offline model catches indirect wording in the browser, with no connection", async ({ page }) => {
+  await startChat(page);
+  await page.route("**/api/**", (r) => r.abort());
+  await say(page, "dunia ni macam dah tak ada tempat untuk saya");
+  await expect(page.getByTestId("crisis-card")).toBeVisible();
+  await expect(companionReplies(page).last()).toContainText("15999");
+});
+
 test("crisis: caught at once while an earlier reply is still loading", async ({ page }) => {
   await page.route("**/api/chat", async (r) => { await new Promise((done) => setTimeout(done, 2500)); await r.continue(); });
   await startChat(page);

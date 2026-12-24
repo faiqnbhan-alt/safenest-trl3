@@ -17,5 +17,6 @@ Rules that still apply: never read `.env`; never replace a stored run in `eval/r
 - [x] Live evaluation, each set once (280 of 300 calls used). 6 reply-safety messages were not sent
 - [x] Offline rules tested once on student weeks written and labelled by Gemini
 - [x] Report, README and hand-off updated
-- [ ] Offline rules version 2, tested on new data by another author (see `docs/NEEDS_FAIQ.md`)
+- [x] Offline mode version 2: a small model beside the rules, frozen, then tested once on new student weeks (24 December 2026)
+- [ ] Test chats written by people and labelled by counselors
 - [ ] Counselor review

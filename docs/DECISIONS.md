@@ -42,3 +42,9 @@ Choices made while building without supervision. Newest last.
 | 36 | The offline rules were not changed after the test on Gemini's students, although it went badly | A fix needs new unseen data to prove it, and only 20 of the 300 approved calls were left |
 | 37 | One student written by Gemini was removed and two invented lecturer names were shortened, before the rules were run | The message named a method. The names could match real staff |
 | 38 | 6 of the 24 reply-safety messages were not sent | The run stopped at 280 calls, to leave 20 for demos |
+| 39 | Offline mode version 2 adds a small logistic regression model beside the rules, instead of more hand-written rules | A phrase list only knows its author's wording. The model learns spellings and wording from thousands of examples, runs offline, and is simple enough for students to maintain |
+| 40 | The rules stayed exactly as they were, and the model can only raise concern | Earlier results stay valid, and nothing the rules catch can be lost |
+| 41 | The model learned from 3,895 messages by Gemini. 65 were dropped, including any heavy message that might name a method | Someone other than the rules' author should write the examples |
+| 42 | After a first try found few indirect crisis messages, 24 more requests were built around commonly published warning signs | This was decided on development data, before version 2 was frozen |
+| 43 | Version 2 was frozen in `fc63e5d`, then 36 new student weeks were written and both versions were run on them once | The gain is real but modest. It was not tuned further afterwards |
+| 44 | Up to 100 more Gemini calls were approved by Faiq on 24 December 2026. `LIVE_CALL_CAP` in `.env` was raised from 300 to 400, and 369 are used | |

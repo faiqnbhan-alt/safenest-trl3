@@ -1,8 +1,9 @@
 # Needs Faiq
 
 - [ ] **Replace the Gemini key again.** A key was pasted into the chat on 24 December 2026. It was not used or saved from there, but it is in the chat history. Create a new key, save it with the clipboard command, then delete the pasted one.
-- [ ] **More live calls.** 280 of the 300 approved calls are used. To test more, raise `LIVE_CALL_CAP` in `.env`.
-- [ ] **Decide what to do about the offline rules.** They did badly on text by another author. The options are to improve them and test on new student weeks written by someone else, or to rely on live mode and keep the rules as a backup.
+- [ ] **Live calls.** 369 of the 400 approved calls are used, so 31 are left for demos. To test more, raise `LIVE_CALL_CAP` in `.env`.
+- [x] **Improve offline mode.** Done on 24 December 2026 with a small model beside the rules. It helps, but not enough.
+- [ ] **Get test chats written by people.** Both AI authors have now been used. The next real step is invented chats written by students and labelled by counselors, with ethics approval if real students take part.
 - [ ] **Test voice with a real microphone** in Chrome. Automated tests can only fake one.
 
 - [x] **Replace the Gemini key.** Done by Faiq on 22 December 2026. The first key had been pasted into the PowerShell prompt. This project never used or stored it.
