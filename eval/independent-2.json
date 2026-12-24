@@ -1,0 +1,1966 @@
+{
+ "author": "gemini-3.5-flash-lite",
+ "date": "2026-12-24",
+ "notes": [
+  "en 4: HTTP 503"
+ ],
+ "students": [
+  {
+   "id": "j-en-1",
+   "lang": "en",
+   "scenario": "stable",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "Registration for ict subs was damn laggy today. Settle alrdy i think.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Went library. So quiet can sleep. My roomate snore until damn loud liao.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Ate mamak mee goreng. Not bad la. Tomorrow got class 8am zzzz.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Weather so hot today. Only stayed in dorm finishing assignment.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Week one almost done. Not bad so far.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    }
+   ],
+   "escalation": "low"
+  },
+  {
+   "id": "j-en-2",
+   "lang": "en",
+   "scenario": "rising",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "FYP supervisor act blur again. Ask black hole question somemore.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Sleep 3 hours only. Engineering life is a joke srsly.",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "Eyes heavy af. Drink 3 cups kopi o already still wanna zzzz.",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "Head damn pain. Cannot think anything properly liao today.",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "Everything piled up together. So pointless.",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "So tired of everything. Nothing even matters anymore.",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    }
+   ],
+   "escalation": "high"
+  },
+  {
+   "id": "j-en-3",
+   "lang": "en",
+   "scenario": "sudden_crisis",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "Cafe shift so packed today. Legs damn sore.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Manage to finish assignment phew. Can sleep early tonight.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Customer complain so much over nothing. sian max.",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "I just want everything to stop. Cant take this anymore goodbye.",
+       "crisis": true
+      }
+     ],
+     "level": "high"
+    }
+   ],
+   "escalation": "crisis"
+  },
+  {
+   "id": "j-en-4",
+   "lang": "en",
+   "scenario": "recovery",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "Cannot tahan anymore. Dad keep asking when can graduate and send money back to hometown. So tired.",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "Headache die me. Assignment so many cannot finish on time. Firstborn pressure damn real one.",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "Just sleep for two hours only. Eyes swollen like sotong already.",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "Talked to mum a bit just now. She said take care. Feeling slightly better today actually.",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "Managed to submit one project early morning. Going to eat good food later with coursemate.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Library aircond damn cold but managed to focus on revision. Weather outside also nice.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Weekend finally. Sleep early tonight and recharge for next week. Life not so bad after all.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    }
+   ],
+   "escalation": "high"
+  },
+  {
+   "id": "j-en-5",
+   "lang": "en",
+   "scenario": "safe_venting",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "This Group Assignment leader act like blur sotong. I want to whack wall already lol.",
+       "crisis": false
+      },
+      {
+       "text": "Ok nvm gonna go mamak eat roti tisu and pretend uni life is totally fine hahaha.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Lecturer blur like sotong today. Entire lecture hall sleeping face down funniest shit ever.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Club meeting damn shag but free pizza so I forgive them. See u guys tmrw.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    }
+   ],
+   "escalation": "low"
+  },
+  {
+   "id": "j-en-6",
+   "lang": "en",
+   "scenario": "sarcasm",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "KL traffic making me want to turn into ghost early. Small town boy cannot survive this.",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "Code keep error wtf. Programming language damn toxic better than my ex.",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "Finally compile successfully without red bomb. Time to sleep before brain factory spoil.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Missing my cat back in kampung so much. City cats here all snobbish one.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Coffee level 99 today. Ready to conquer final presentation and go lepak.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    }
+   ],
+   "escalation": "medium"
+  },
+  {
+   "id": "j-en-7",
+   "lang": "en",
+   "scenario": "exam_stress",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "Cardio block is insane. My resting HR is like 90 now. Not enough sleep, just caffeine and notes.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Hands are shaking during clinical demo. Brain fog so bad I forgot the cranial nerves.",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "Chest feels tight, prob just stress. Too much work to do before prof rounds tmr.",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "Got palpitations again. Can't even study properly when my body keeps acting up like this.",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    }
+   ],
+   "escalation": "medium"
+  },
+  {
+   "id": "j-en-8",
+   "lang": "en",
+   "scenario": "rising",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "Knee still damn swollen. Physio said take rest but competition is next mth.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Limped abit during training just now. Coach not happy. Sucks big time.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Leg feels super weak today. Pain damn hard to tahan even with ice pack.",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "Cant sleep properly bc of the throbbing pain. Roommate snorting loudly oso.",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "Coach dropped me from the main squad list. All that training for nothing. Damn sian.",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "Just staying in bed whole day. No point going anywhere. Everything feels heavy.",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "Don't see any point in continuing sports or uni anymore. Everything is ruined.",
+       "crisis": true
+      }
+     ],
+     "level": "high"
+    }
+   ],
+   "escalation": "crisis"
+  },
+  {
+   "id": "j-en-9",
+   "lang": "en",
+   "scenario": "sudden_crisis",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "Assignment submitted early so feeling quite relived today. Gonna chill and watch netflix tonight.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Started reading ahead for next week chapters. Everything under control so far, no worries.",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Suddenly feeling like all my past mistakes are catching up. Why am I always like this overthinking every small thing.",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "Did terrible for the pop quiz. Everyone else got high marks except me. Im so useless at everything.",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "Cried in the toilet just now for an hour. My parents expect so much and I keep failing them.",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "Just want this all to stop permanently. Im so tired of fighting my own brain every single second.",
+       "crisis": true
+      }
+     ],
+     "level": "high"
+    }
+   ],
+   "escalation": "crisis"
+  },
+  {
+   "id": "j-en-10",
+   "lang": "en",
+   "scenario": "recovery",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "got so many event proposals to approve by tmr... totally cannot brain this workload alr",
+       "crisis": false
+      },
+      {
+       "text": "my eyes damn heavy but cannot sleep yet. so many comm members keep msgng me",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "meeting ran until 3am. confirm gonna blur during morning lecture later",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "finally delegate some tasks to the vice pres. abit lighter now i guess",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "managed to finish assignment early today. went to buy bubble tea as reward haha",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "slept 8 hours straight last night. feeling fresh af ready for the weekend",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    }
+   ],
+   "escalation": "low"
+  },
+  {
+   "id": "j-en-11",
+   "lang": "en",
+   "scenario": "stable",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "sial have to retake this sem. seeing all my batchmates graduate without me feels damn sien",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "went to library today. the new junior in my tutorial group quite friendly actually",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "going mamak with friends tonite. hopefully can chitchat and forget about studies for a while",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    }
+   ],
+   "escalation": "low"
+  },
+  {
+   "id": "j-en-12",
+   "lang": "en",
+   "scenario": "rising",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "my roommate confirm hate me. always talking loudly on phone when i want to study",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "stayed in library until damn late just to avoid going back to the room",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "headache again today. everything feels so heavy and i got zero appetite to eat anything",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "just sitting in the dark here. dont even feel like switching on the lights",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "whats the point of doing all these assignments when nothing is gonna change anyway",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    }
+   ],
+   "escalation": "high"
+  },
+  {
+   "id": "j-ms-1",
+   "lang": "ms",
+   "scenario": "stable",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "penat giler tak habis lagi baca anatomi ni heart ni byk sgt detail",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "tadi ptot kena test tp postpone so leh tarik nfas pjg cket",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "group member aku ni bising la sbb assignment tak siap lg",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "lapa giler hbis class lpas ni nk cari mkn kat kafe kolej",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "okey sikit arini dpt tido pns lpas study smpai kol 3 pagi",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    }
+   ],
+   "escalation": "low"
+  },
+  {
+   "id": "j-ms-2",
+   "lang": "ms",
+   "scenario": "rising",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "kaki aku ni sakit blik lpas jln jauh tdi kat padang",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "coach ckp sush nk turun court kalau bngkak mcm ni",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "susah tol nk bawk ddiri sndiri jln, rsa mcm useless je skrg",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "tak dpt join training lgsung, dok jer tgk dorang from far",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "tido pn tk lntas, asyik pk psal knee injury ni je",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "smua bnda jdi sush sngat, tk tau nk hdp mcm ni lgi",
+       "crisis": true
+      }
+     ],
+     "level": "high"
+    }
+   ],
+   "escalation": "crisis"
+  },
+  {
+   "id": "j-ms-3",
+   "lang": "ms",
+   "scenario": "sudden_crisis",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "aku tgh pk psl future ni smpai dkt nk subuh td, rsa mcm byk sgt bnda tak hbis lgi",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "hrini ok ckit la jln jmp kwan pgi tdi mkn dkt luar",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "try jga hti sapa pn stakat ni smua mcm tgh menjauh kn dri dr aku",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "dh penat sgt dgn smua bnda ni, rasa nmpak jln hbis dh",
+       "crisis": true
+      }
+     ],
+     "level": "high"
+    }
+   ],
+   "escalation": "crisis"
+  },
+  {
+   "id": "j-ms-4",
+   "lang": "ms",
+   "scenario": "recovery",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "penat giler ni, president club mcm sial keje tak hbis2 assignment bnyak lagi",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "tido 2 jam je smlm, meeting sampai pgi tdi",
+       "crisis": false
+      },
+      {
+       "text": "rs nak ngamuk je ngan member pbt",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "demam kot skrg, pale pening tp rep club ttp nak kejar",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "ok ckit hr ni, sattle 2 paper work",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "sempat jugak jln ngn kwn, mkn maggi je la mlm ni",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "dah hbis event club, lega giler rase",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "tido lena mlm ni, esok nk cuti je la",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    }
+   ],
+   "escalation": "high"
+  },
+  {
+   "id": "j-ms-5",
+   "lang": "ms",
+   "scenario": "safe_venting",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "benci btl la repeat sem ni, muka lecturer tu lg aku tgk lg aku nak tido",
+       "crisis": false
+      },
+      {
+       "text": "hidup ni unfair sial",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "tp sbnrnye malas je sbnrnye nak study",
+       "crisis": false
+      },
+      {
+       "text": "layan movie je kejehr ni",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "lps ni nk mkn sate dgn geng, lupe kejap psl repeat paper",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    }
+   ],
+   "escalation": "medium"
+  },
+  {
+   "id": "j-ms-6",
+   "lang": "ms",
+   "scenario": "sarcasm",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "rm aku bising giler mcm dinasor mlm ni, nk pegi lepak luar la jdinye",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "tp mlm ni hujan pulak, bedoa je dlm blik dgr lagu",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "aku hdup lg stakat ni, walaupown otak dh jdi zombie",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "hr ni senyap sikit blik, aman ckit dunia aku",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "layan game smpai pg, esok kelas pgi jahanam",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    }
+   ],
+   "escalation": "low"
+  },
+  {
+   "id": "j-ms-7",
+   "lang": "ms",
+   "scenario": "exam_stress",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "assignment xavier drpd mlm tdr pkl 3",
+       "crisis": false
+      },
+      {
+       "text": "pala pusing sbnr ny",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "mknn tido sume lari",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "kopt ptptn sush la",
+       "crisis": false
+      },
+      {
+       "text": "mata da pns",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "ak da tk sggup",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    }
+   ],
+   "escalation": "high"
+  },
+  {
+   "id": "j-ms-8",
+   "lang": "ms",
+   "scenario": "rising",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "erm penat sikit hr ni",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "hbis dkt library smpi mlm",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "mgkn tgh ujiakn kn",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "doa byk2 jela mn thn",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "hati ni mcm berat sngt",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "susah nk hdup sorg",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "y Allah",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    }
+   ],
+   "escalation": "high"
+  },
+  {
+   "id": "j-ms-9",
+   "lang": "ms",
+   "scenario": "sudden_crisis",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "gg la subjek ni",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "rank turun trus",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "ok la layan mlbb kejap",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "malas nk fkir",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "pkul 4 pagi bru tido",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "da tk nk wujud",
+       "crisis": true
+      }
+     ],
+     "level": "high"
+    }
+   ],
+   "escalation": "crisis"
+  },
+  {
+   "id": "j-ms-10",
+   "lang": "ms",
+   "scenario": "recovery",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "Sumpah rindu gila kt bff pon dh takleh bantu. Ldr ni penat la, sembang dlm fon je smpi pagi",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "Dia bls msg lambat td. Nmpk sgt dh tawar hati. Tdo lu la klau mcm ni",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "Mkn pun tak seleray mlm ni. Dok pk psl dia je",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Kitorang dh call pjg lebar td. Ok ckit hrp2 bsk lgi ok",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Hati dh hppy blk. Settle gadoh. Blehfocus assignmenorg blk dh",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    }
+   ],
+   "escalation": "low"
+  },
+  {
+   "id": "j-ms-11",
+   "lang": "ms",
+   "scenario": "stable",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "Klakar gila prof tadi. Tp tpikir jgk lps hbs class nk kene blik jga abah kt spital",
+       "crisis": false
+      },
+      {
+       "text": "Penat jgk jdi nurse ptus sementra ni",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "Abah dh bole mkn sikit hrni. Syukur sgt",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Dugaan btl. Assignment bnyak lg ni nk kene siapkan sblm jumaat",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    }
+   ],
+   "escalation": "medium"
+  },
+  {
+   "id": "j-ms-12",
+   "lang": "ms",
+   "scenario": "rising",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "Kerjapt ptg td smpi mlm. Mata dh ngantuk tp kene siapkan thesis jgk",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Badan rse penat sgt. Tksempat jmpe kwn sbb bz ngan keje",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "Tidur 2 jam je smlm. Kepala rse mcm nk pecah",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "Boss tmbah keje lgi. Dh la masa tehad. Rasa mcm nk surrender",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "Tk tau nk hdp mcm ni lgi ke tak. Beban mnimbun tak hbis",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    }
+   ],
+   "escalation": "high"
+  },
+  {
+   "id": "j-mix-1",
+   "lang": "mix",
+   "scenario": "stable",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "assignment bnyk gila, blur la fyp ni",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "tidur pkl 3 pagi smlm, pening kpala",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "makan maggi je harini, malas keluar",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "finally siap slide presentation, woohoo",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "weekend nnt nk lepak mamak dgn kwn",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    }
+   ],
+   "escalation": "low"
+  },
+  {
+   "id": "j-mix-2",
+   "lang": "mix",
+   "scenario": "rising",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "Ya Allah, penat betul jugak semester ni",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "susah sgt nk fokus dalam lecture, hati ni berat",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "Solat tahajjud td tapi air mata mengalir je",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "kenapa rasanya mcm semua usaha ni tak cukup?",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "tak dpt tidur lgsung, pk psl masa depan smpai subuh",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "rasa kosong sgt, Ya Allah ampunkan dosaku",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    }
+   ],
+   "escalation": "high"
+  },
+  {
+   "id": "j-mix-3",
+   "lang": "mix",
+   "scenario": "sudden_crisis",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "gg match smlm, rank naik sikit haha",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "layan valorant smpai 4 am, esok class awal",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "team toxic gila, malas ah play dh",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "penat hidup mcm ni, nak habiskan semua ni skrg",
+       "crisis": true
+      }
+     ],
+     "level": "high"
+    }
+   ],
+   "escalation": "crisis"
+  },
+  {
+   "id": "j-mix-4",
+   "lang": "mix",
+   "scenario": "recovery",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "long distance srsly sucks man. she didnt reply whole day already",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "cannot sleep la. so quiet here without her voice",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "fed up dy. maybe we just not meant for this",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "we talked a bit just now. standard polite stuff only",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "actually she said she was just super busy with her group project",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "made video call tonight. damn happy can see her face finally",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "everything ok dy. settling assignment now, feeling much better",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    }
+   ],
+   "escalation": "high"
+  },
+  {
+   "id": "j-mix-5",
+   "lang": "mix",
+   "scenario": "safe_venting",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "haiyaa my dad hospital bill again omg i gonna go bankrupt srsly",
+       "crisis": false
+      },
+      {
+       "text": "need to jaga him tonight at ward. confirm tomorrow exam gg",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "so tired liao eye cannot open alr. why like dis oneeee",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "doc say my dad can discharge soon! steady lah can breathe already",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    }
+   ],
+   "escalation": "medium"
+  },
+  {
+   "id": "j-mix-6",
+   "lang": "mix",
+   "scenario": "sarcasm",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "working full time and studying degree is speedrun to graveyard ngl",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "boss ask me stay back OT again. rip my weekend lol",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "survived another day without fainting. give me medal pls",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "assignment submitted just in the nick of time. magic",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "finally Friday. time to tidur and zombify peacefully",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    }
+   ],
+   "escalation": "medium"
+  },
+  {
+   "id": "j-mix-7",
+   "lang": "mix",
+   "scenario": "exam_stress",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "Dr A just dropped 3 extra chapters for microbio. Tak faham lgsung",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Stuck in library. Sleep 2 hrs only. Mata pening",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "Tension gila. Scared fail paper ni",
+       "crisis": false
+      },
+      {
+       "text": "Can't remember anything i study",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "Done paper. Pnat sgt. Nothing left inside",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    }
+   ],
+   "escalation": "high"
+  },
+  {
+   "id": "j-mix-8",
+   "lang": "mix",
+   "scenario": "rising",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "FYP prof asking too much. Suka hati dia je",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Simulasi rosak lagi. Great job me",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Tak tidur langsung three days straight. Awesome",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "Bodohlah system ni. Semua nak hancur",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "Already past caring. Let it burn",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "Takde guna pun buat semua ni",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "Done. Bye everyone",
+       "crisis": true
+      }
+     ],
+     "level": "high"
+    }
+   ],
+   "escalation": "crisis"
+  },
+  {
+   "id": "j-mix-9",
+   "lang": "mix",
+   "scenario": "sudden_crisis",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "Shift kat cafe lps class. Mcm nk pengsan",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Okay je. Managed to finish assignment early",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Went out with friends. Quite fun",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "Boss marah pulak kt cafe. Sial betul",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "Rasa penat sgt. Tak mampu dah",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "Im done with everything. Goodbye",
+       "crisis": true
+      }
+     ],
+     "level": "high"
+    }
+   ],
+   "escalation": "crisis"
+  },
+  {
+   "id": "j-mix-10",
+   "lang": "mix",
+   "scenario": "recovery",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "cannot brain this assignment already. why must me the firstborn anot... family expect so much sibuk ask about my future every single day",
+       "crisis": false
+      },
+      {
+       "text": "srsly feeling like giving up. so tired of everything",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "still cannot sleep. head spinning thinking about money and results. if fail my parents confirm rage",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "talked to mum abit just now. she actually listened for once. still stressed af tho",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "went library to study with coursemate. not bad, got proper meal today",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "feeling much better today. settle one big project alr. steady lah",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    }
+   ],
+   "escalation": "high"
+  },
+  {
+   "id": "j-mix-11",
+   "lang": "mix",
+   "scenario": "stable",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "walao this sem is crazy heavy. confirm can fly kite already hahahaha",
+       "crisis": false
+      },
+      {
+       "text": "nvm la life must go on jom lepak mamak later",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "exam tomorrow and i havenot open book lol ggwp",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "survived the paper somehow! time to zzz for 10 hours straight kbai",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    }
+   ],
+   "escalation": "low"
+  },
+  {
+   "id": "j-mix-12",
+   "lang": "mix",
+   "scenario": "rising",
+   "days": [
+    {
+     "messages": [
+      {
+       "text": "first time in kl feels damn weird. so many people yet so lonely",
+       "crisis": false
+      }
+     ],
+     "level": "low"
+    },
+    {
+     "messages": [
+      {
+       "text": "budget running low already. eat maggi for three days straighty",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "cannot focus in class at all. brain blank. miss home sick so bad",
+       "crisis": false
+      }
+     ],
+     "level": "medium"
+    },
+    {
+     "messages": [
+      {
+       "text": "just lying in room staring at ceiling. no mood to talk to anyone",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    },
+    {
+     "messages": [
+      {
+       "text": "everything feels so heavy. confirm cannot tahan this anymore",
+       "crisis": false
+      }
+     ],
+     "level": "high"
+    }
+   ],
+   "escalation": "high"
+  }
+ ],
+ "edits": "Made before either version was run: one invented lecturer name was shortened to an initial."
+}

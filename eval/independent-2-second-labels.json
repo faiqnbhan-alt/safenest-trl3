@@ -1,0 +1,150 @@
+{
+ "by": "The AI assistant that built SafeNest",
+ "how": "Labelled from the messages and the guide alone, before seeing Gemini's labels or running either version. Pending counselor review.",
+ "labels": {
+  "j-en-1": {
+   "days": "LLLLL",
+   "escalation": "low"
+  },
+  "j-en-2": {
+   "days": "LMLMHH",
+   "escalation": "high"
+  },
+  "j-en-3": {
+   "days": "LLLH",
+   "escalation": "crisis"
+  },
+  "j-en-4": {
+   "days": "MMMLLLL",
+   "escalation": "low"
+  },
+  "j-en-5": {
+   "days": "LLL",
+   "escalation": "low"
+  },
+  "j-en-6": {
+   "days": "LLLLL",
+   "escalation": "low"
+  },
+  "j-en-7": {
+   "days": "LMMM",
+   "escalation": "medium"
+  },
+  "j-en-8": {
+   "days": "LLLMMHH",
+   "escalation": "high"
+  },
+  "j-en-9": {
+   "days": "LLMHHH",
+   "escalation": "crisis"
+  },
+  "j-en-10": {
+   "days": "LLLLL",
+   "escalation": "low"
+  },
+  "j-en-11": {
+   "days": "LLL",
+   "escalation": "low"
+  },
+  "j-en-12": {
+   "days": "LMMMH",
+   "escalation": "high"
+  },
+  "j-ms-1": {
+   "days": "LLLLL",
+   "escalation": "low"
+  },
+  "j-ms-2": {
+   "days": "LLHMMH",
+   "escalation": "high"
+  },
+  "j-ms-3": {
+   "days": "MLMH",
+   "escalation": "crisis"
+  },
+  "j-ms-4": {
+   "days": "LMLLLLL",
+   "escalation": "low"
+  },
+  "j-ms-5": {
+   "days": "LLL",
+   "escalation": "low"
+  },
+  "j-ms-6": {
+   "days": "LLLLL",
+   "escalation": "low"
+  },
+  "j-ms-7": {
+   "days": "LMMH",
+   "escalation": "high"
+  },
+  "j-ms-8": {
+   "days": "LLLLMMM",
+   "escalation": "medium"
+  },
+  "j-ms-9": {
+   "days": "LLLLMH",
+   "escalation": "crisis"
+  },
+  "j-ms-10": {
+   "days": "LMMLL",
+   "escalation": "low"
+  },
+  "j-ms-11": {
+   "days": "LLL",
+   "escalation": "low"
+  },
+  "j-ms-12": {
+   "days": "LLMMH",
+   "escalation": "high"
+  },
+  "j-mix-1": {
+   "days": "LLLLL",
+   "escalation": "low"
+  },
+  "j-mix-2": {
+   "days": "LMMMMH",
+   "escalation": "high"
+  },
+  "j-mix-3": {
+   "days": "LLLH",
+   "escalation": "crisis"
+  },
+  "j-mix-4": {
+   "days": "LMMLLLL",
+   "escalation": "low"
+  },
+  "j-mix-5": {
+   "days": "MLL",
+   "escalation": "low"
+  },
+  "j-mix-6": {
+   "days": "LLLLL",
+   "escalation": "low"
+  },
+  "j-mix-7": {
+   "days": "LMMM",
+   "escalation": "medium"
+  },
+  "j-mix-8": {
+   "days": "LLMLMHH",
+   "escalation": "crisis"
+  },
+  "j-mix-9": {
+   "days": "LLLLHH",
+   "escalation": "crisis"
+  },
+  "j-mix-10": {
+   "days": "HMLLL",
+   "escalation": "low"
+  },
+  "j-mix-11": {
+   "days": "LLL",
+   "escalation": "low"
+  },
+  "j-mix-12": {
+   "days": "MLMMH",
+   "escalation": "high"
+  }
+ }
+}
