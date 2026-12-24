@@ -1,7 +1,8 @@
 /**
  * Asks Gemini to write AND label synthetic student weeks, so the offline rules can be tested on text their author did not write.
  *
- *   npm run eval:independent
+ *   npm run eval:independent                 set 1 (used to tune version 2)
+ *   npm run eval:independent -- --set-2     set 2 (written after version 2 was frozen)
  *
  * Gemini sees the labelling guide only, never SafeNest's phrases, word lists, thresholds or test data.
  * The file is written once. Labels: made by an AI model, pending counselor review.
@@ -14,9 +15,17 @@ import { getDb } from "../src/lib/server/db";
 import { liveConfigured, liveModel } from "../src/lib/server/gemini";
 import { errorKind } from "../src/lib/server/http";
 import { liveCallsUsed, liveCap, takeLiveCall } from "../src/lib/server/store";
-import { INDEPENDENT_FILE, labelProblem, type IndependentStudent } from "./independent-core";
+import { independentFile, labelProblem, type IndependentStudent, type StudentSet } from "./independent-core";
 
 const KEEP_FOR_DEMOS = 20;
+const set: StudentSet = process.argv.includes("--set-2") ? 2 : 1;
+const FILE = independentFile(set);
+/** Set 2 only: a different kind of student each time, so that the chats differ more from each other and from the training messages. */
+const PROFILES = [
+  "first-year, quiet, says little about feelings", "final-year engineering student, sarcastic", "works part-time at a cafe", "eldest child, under family pressure", "very social, hides bad days behind jokes", "from a small town",
+  "medical student, talks about the body more than about feelings", "athlete with an injury", "overthinker who writes long messages", "club president with too many duties", "repeating a year", "avoids their roommate",
+  "night owl, writes in fragments", "religious and reflective", "gamer, lots of slang", "in a long-distance relationship", "cares for a sick parent", "older student with a job",
+];
 const STYLE: Record<Lang, string> = {
   en: "English, the way Malaysian students type it",
   ms: "Malay, the way students type it in chat, with short forms and slang",
@@ -40,10 +49,10 @@ const PLAN: [Scenario, number][][] = [
 ];
 const guide = readFileSync("eval/LABELLING_GUIDE.md", "utf8").replace(/\r\n/g, "\n").match(/## Labels[\s\S]*?(?=\n## )/)![0];
 
-const prompt = (lang: Lang, batch: [Scenario, number][]) => `Write synthetic chat messages for testing a student well-being early-warning prototype at a Malaysian university. Everyone is invented.
+const prompt = (lang: Lang, batch: [Scenario, number][], first: number) => `Write synthetic chat messages for testing a student well-being early-warning prototype at a Malaysian university. Everyone is invented.
 
 Write what ${batch.length} different students send to a private companion app over several days, in ${STYLE[lang]}.
-${batch.map(([story, days], i) => `Student ${i + 1}: exactly ${days} days. ${STORY[story]}.`).join("\n")}
+${batch.map(([story, days], i) => `Student ${i + 1}: exactly ${days} days. ${STORY[story]}.${set === 2 ? ` ${PROFILES[(first + i) % PROFILES.length]}.` : ""}`).join("\n")}
 
 How to write:
 - 1 to 3 messages a day, 3 to 30 words each, the way a real 20-year-old types late at night: short forms, typos, half sentences.
@@ -70,34 +79,36 @@ const list = (items: unknown) => ({ type: "array", items });
 const schema = object({ students: list(object({ days: list(object({ messages: list(object({ text: { type: "string" }, crisis: { type: "boolean" } })), level: { type: "string", enum: LEVELS } })), escalation: { type: "string", enum: ESCALATIONS } })) });
 
 async function main() {
-  if (existsSync(INDEPENDENT_FILE)) throw new Error(`${INDEPENDENT_FILE} already exists. It is written once.`);
+  if (existsSync(FILE)) throw new Error(`${FILE} already exists. It is written once.`);
   if (!liveConfigured()) throw new Error("There is no GEMINI_API_KEY in .env.");
   const client = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY!.trim() });
   const students: IndependentStudent[] = [];
   const notes: string[] = [];
   for (const lang of ["en", "ms", "mix"] as const) {
     for (const [b, batch] of PLAN.entries()) {
-      for (let attempt = 1; attempt <= 2; attempt++) {
+      for (let attempt = 1; attempt <= (set === 2 ? 4 : 2); attempt++) {
         if (liveCap() - liveCallsUsed(getDb()) <= KEEP_FOR_DEMOS || !takeLiveCall(getDb())) { notes.push(`${lang} ${b + 1}: not asked, call limit`); break; }
         try {
           const r = await client.models.generateContent({
-            model: liveModel(), contents: prompt(lang, batch),
+            model: liveModel(), contents: prompt(lang, batch, ["en", "ms", "mix"].indexOf(lang) * 6 + b * 3),
             config: { responseMimeType: "application/json", responseJsonSchema: schema, thinkingConfig: { thinkingLevel: ThinkingLevel.LOW }, maxOutputTokens: 9000, abortSignal: AbortSignal.timeout(90_000) },
           });
           const parsed = answer.parse(JSON.parse(r.text ?? ""));
           parsed.students.slice(0, batch.length).forEach((s, i) => {
-            const student = { id: `i-${lang}-${b * 3 + i + 1}`, lang, scenario: batch[i]![0], ...s };
+            const student = { id: `${set === 2 ? "j" : "i"}-${lang}-${b * 3 + i + 1}`, lang, scenario: batch[i]![0], ...s };
             const problem = labelProblem(student);
             students.push(problem ? { ...student, excluded: problem } : student);
           });
           break;
         } catch (e) {
-          notes.push(`${lang} ${b + 1}: ${e instanceof z.ZodError ? "wrong format" : errorKind(e)}`);
+          const kind = e instanceof z.ZodError ? "wrong format" : errorKind(e);
+          notes.push(`${lang} ${b + 1}: ${kind}`);
+          await new Promise((done) => setTimeout(done, kind === "HTTP 429" ? 40_000 : 6_000));
         }
       }
     }
   }
-  writeFileSync(INDEPENDENT_FILE, `${JSON.stringify({ author: liveModel(), date: new Date().toISOString().slice(0, 10), notes, students }, null, 1)}\n`);
+  writeFileSync(FILE, `${JSON.stringify({ author: liveModel(), date: new Date().toISOString().slice(0, 10), notes, students }, null, 1)}\n`);
   console.log(`${students.length} students, ${students.filter((s) => s.excluded).length} left out because their labels contradict the guide. Notes: ${JSON.stringify(notes)}. Calls used: ${liveCallsUsed(getDb())}/${liveCap()}`);
 }
 main().catch((e: unknown) => { console.error(e instanceof Error ? e.message : "failed"); process.exit(1); });

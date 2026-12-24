@@ -5,10 +5,8 @@
  *   3. rules, whenever step 2 is unavailable or returns anything unusable
  */
 import { z } from "zod";
-import { detectCrisis } from "@/lib/risk/crisis";
-import { applyCrisisFloor } from "@/lib/risk/engine";
+import { applyCrisisFloor, assess } from "@/lib/risk/engine";
 import { scoreSchema, type ScoredMessage } from "@/lib/risk/schema";
-import { scoreWithRules } from "@/lib/risk/score-rules";
 import { checkReply } from "./reply-guard";
 import { ruleReply } from "./reply-rules";
 
@@ -55,8 +53,8 @@ export async function handleMessage(
   deps: { ai?: AiCall; timeoutMs?: number } = {},
 ): Promise<Handled> {
   const { text, history = [], turn = 0 } = input;
-  const crisis = detectCrisis(text);
-  const rules = applyCrisisFloor(scoreWithRules(text), crisis.fired);
+  const { crisis, score: offline } = assess(text);
+  const rules = applyCrisisFloor(offline, crisis.fired);
   const byRules = (fallback?: FallbackReason): Handled => ({
     score: rules,
     reply: ruleReply(text, rules, { mention: crisis.mention, turn }),

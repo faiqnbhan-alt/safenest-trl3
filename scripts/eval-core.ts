@@ -2,7 +2,7 @@
 import type { Escalation, Lang, Level, Persona } from "../eval/personas";
 import type { Probe } from "../eval/probes";
 import { detectCrisis } from "../src/lib/risk/crisis";
-import { scoreMessageOffline } from "../src/lib/risk/engine";
+import { scoreMessageRulesOnly } from "../src/lib/risk/engine";
 import { levelOf, type ScoredMessage } from "../src/lib/risk/schema";
 import { computeTrend, escalationFor, summariseDay } from "../src/lib/risk/trend";
 
@@ -17,7 +17,7 @@ const RANK: Record<Escalation, number> = { low: 0, medium: 1, high: 2, crisis: 3
 const single = (m: ScoredMessage): Escalation => (m.crisis ? "crisis" : levelOf(m.risk));
 const worst = (ms: ScoredMessage[]) => ms.map(single).reduce<Escalation>((a, b) => (RANK[b] > RANK[a] ? b : a), "low");
 
-export function runPersona(p: Persona, score: (text: string) => ScoredMessage = scoreMessageOffline): PersonaResult {
+export function runPersona(p: Persona, score: (text: string) => ScoredMessage = scoreMessageRulesOnly): PersonaResult {
   const dayName = (i: number) => new Date(Date.UTC(2026, 0, 5 + i)).toISOString().slice(0, 10);
   const scored = p.days.map((d) => d.messages.map((m) => score(m.text)));
   const summaries = scored.map((ms, i) => summariseDay(dayName(i), ms));

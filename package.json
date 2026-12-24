@@ -21,7 +21,10 @@
     "eval:stress": "tsx scripts/stress.ts",
     "docs:checklist": "tsx scripts/checklist.ts",
     "eval:live": "tsx --env-file-if-exists=.env --tsconfig tsconfig.scripts.json scripts/eval-live.ts",
-    "eval:independent": "tsx --env-file-if-exists=.env --tsconfig tsconfig.scripts.json scripts/make-independent.ts"
+    "eval:independent": "tsx --env-file-if-exists=.env --tsconfig tsconfig.scripts.json scripts/make-independent.ts",
+    "model:collect": "tsx --env-file-if-exists=.env --tsconfig tsconfig.scripts.json scripts/make-training.ts",
+    "model:train": "tsx scripts/train-model.ts",
+    "eval:v2": "tsx scripts/eval-v2.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.2",

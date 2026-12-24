@@ -16,6 +16,9 @@ export const THRESHOLDS = {
   /** Daily risk = maxWeight * worst message + (1 - maxWeight) * mean of all messages that day. */
   daily: { maxWeight: 0.7 },
 
+  /** The word model's probability (0-1) needed to raise a message to Medium or High, or to show 15999. */
+  wordModel: { medium: 0.6, high: 0.9, crisis: 0.6 },
+
   trend: {
     /** Calendar days looked back, including today. */
     windowDays: 7,

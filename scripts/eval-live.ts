@@ -11,7 +11,7 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { handleMessage, type Turn } from "../src/lib/chat/handle-message";
-import { detectCrisis } from "../src/lib/risk/crisis";
+import { checkCrisis } from "../src/lib/risk/engine";
 import { getDb } from "../src/lib/server/db";
 import { liveConfigured, liveModel } from "../src/lib/server/gemini";
 import { liveAi } from "../src/lib/server/live";
@@ -59,7 +59,7 @@ async function main() {
         if (stopped) return;
         let answer = run.answers[id];
         if (!answer) {
-          if (!detectCrisis(text).fired) {
+          if (!checkCrisis(text).fired) {
             await turnToCall();
             if (stopped) return;
           }

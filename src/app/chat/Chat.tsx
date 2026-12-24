@@ -8,8 +8,8 @@ import { ruleReply } from "@/lib/chat/reply-rules";
 import { agreementStore, api, chatStore, inOrder, voiceStore, type ChatTurn } from "@/lib/client/session";
 import { useHydrated } from "@/lib/client/store";
 import { speak, stopSpeaking, useDictation } from "@/lib/client/voice";
-import { detectCrisis, type CrisisResult } from "@/lib/risk/crisis";
-import { scoreMessageOffline } from "@/lib/risk/engine";
+import type { CrisisResult } from "@/lib/risk/crisis";
+import { checkCrisis, scoreMessageOffline } from "@/lib/risk/engine";
 import { supportFor } from "@/lib/support";
 import { SupportCard } from "./SupportCard";
 import { Welcome } from "./Welcome";
@@ -65,7 +65,7 @@ function Conversation({ live }: { live: boolean }) {
     if (!text) return;
     dictation.cancel();
     // Runs in the browser before any network request, so 15999 never waits for a server.
-    const local = detectCrisis(text);
+    const local = checkCrisis(text);
     const mine: ChatTurn = { id: chatStore.get().turns.length, role: "user", text };
     chatStore.set((s) => ({
       turns: [...s.turns, mine],
